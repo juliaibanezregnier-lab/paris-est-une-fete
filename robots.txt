@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://parisestunefete.com/sitemap.xml
