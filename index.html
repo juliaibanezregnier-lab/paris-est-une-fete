@@ -2988,7 +2988,7 @@ const place=()=>{const st=S[i],e=st.el();const cw=card.offsetWidth,ch=card.offse
 if(!e){hole.classList.add("none");card.style.left=Math.round((W-cw)/2)+"px";card.style.top=Math.round((H-ch)/2)+"px";return}
 hole.classList.remove("none");const r=e.getBoundingClientRect(),pd=6,top=Math.max(4,r.top-pd),bot=Math.min(H-4,r.bottom+pd);
 Object.assign(hole.style,{left:Math.max(4,r.left-pd)+"px",top:top+"px",width:Math.min(W-8,r.width+2*pd)+"px",height:Math.max(0,bot-top)+"px"});
-let y=bot+12;if(y+ch>H-8)y=top-ch-12;if(y<8)y=Math.max(8,H-ch-8);let x=r.left+r.width/2-cw/2;x=Math.max(12,Math.min(W-cw-12,x));card.style.left=Math.round(x)+"px";card.style.top=Math.round(y)+"px"};
+let y=bot+12;if(y+ch>H-8)y=top-ch-12;if(y<8)y=Math.max(8,H-ch-8);y=Math.max(8,Math.min(y,H-ch-80));let x=r.left+r.width/2-cw/2;x=Math.max(12,Math.min(W-cw-12,x));card.style.left=Math.round(x)+"px";card.style.top=Math.round(y)+"px"};
 let opened=0;const undo=()=>{if(opened){$("#bar").classList.remove("open");$("#ftog").setAttribute("aria-expanded",false);opened=0}const u=q(".to-top");if(u)u.classList.remove("tour-on")};
 const show=(n,d=1)=>{undo();i=Math.max(0,Math.min(S.length-1,n));const st=S[i];
 if(st.v&&ui.v!==st.v){ui.v=st.v;saveUi();render();scrollTo(0,0)}
