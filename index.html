@@ -3450,7 +3450,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 {const d=document.querySelector(".home-deco"),ft=document.querySelector("footer"),cr=document.querySelector("footer .icred:not(.iml)");if(d&&ft){ft.appendChild(d);ft.style.position="relative";
 const lay=()=>{ft.style.paddingTop="";return;const h=d.offsetHeight;ft.style.paddingTop="";const base=cr?cr.offsetTop+cr.offsetHeight:40;const need=Math.max(0,h-base+6);ft.style.paddingTop=need?need+"px":"";const b2=cr?cr.offsetTop+cr.offsetHeight:40;d.style.top=(b2-h)+"px";if(cr){const cb=cr.getBoundingClientRect(),m=d.querySelector(".home-mi").getBoundingClientRect(),tr=d.querySelector(".home-tree").getBoundingClientRect();const g1=Math.max(0,Math.min(m.left,tr.left)-cb.left-10),g2=Math.min(cb.width,Math.max(m.right,tr.right)-cb.left+6);cr.style.setProperty("--g1",g1+"px");cr.style.setProperty("--g2",g2+"px")}};
 addEventListener("resize",lay);document.querySelectorAll("footer .icred").forEach(x=>x.addEventListener("toggle",lay));new MutationObserver(lay).observe(document.body,{attributes:true,attributeFilter:["class"]});setTimeout(lay,50);setTimeout(lay,600);if(document.fonts)document.fonts.ready.then(lay)}}
-window.__PEF={ev,hasS,today,render,MF,get st(){return st},MAJ:typeof MAJ!=="undefined"?MAJ:""};
+window.__PEF={ev,hasS,today,render,MF,lieux,bars,restos,sports,lvs,D,RGN,rGen,FAM,famOk,Z,all:[...ev,...lieux,...bars,...restos,...sports,...lvs],get st(){return st},MAJ:typeof MAJ!=="undefined"?MAJ:""};
 stats();render();
 yro.observe($("#year"));
 }
@@ -4211,8 +4211,8 @@ body:not(.on-home) footer .pf .pf-h{display:none!important}
 /* Mini-agenda des envies dans la colonne de gauche */
 .mag{display:none}
 @media(min-width:1100px){
- body:not(.on-home) .sb .mag{display:block;width:206px;margin:18px 0 0;padding:10px 0 0;border-top:1px solid #380A04;color:#380A04;font-family:"Instrument Sans",Arial,sans-serif}
- body:not(.on-home) .sb .mag.mag-hide{visibility:hidden}
+ body.on-mes .sb .mag{display:block;width:206px;margin:18px 0 0;padding:10px 0 0;border-top:1px solid #380A04;color:#380A04;font-family:"Instrument Sans",Arial,sans-serif}
+ body.on-mes .sb .mag.mag-hide{visibility:hidden}
  .sb .mag-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
  .sb .mag-h b{font:700 13px/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:.02em}
  .sb .mag-h small{display:block;font:400 10.5px/1.2 "Instrument Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
@@ -4227,6 +4227,8 @@ body:not(.on-home) footer .pf .pf-h{display:none!important}
  .sb .mag-g .mag-d.g::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:#9DBFE3}
  .sb .mag-g .mag-d.e::after,.sb .mag-g .mag-d.r::after{content:"";position:absolute;left:50%;bottom:1px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#4A8BD0}
  .sb .mag-g .mag-d.r::after{background:#E4573F}
+ .sb .mag-g .mag-d.p:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(#y9):not(#y10):not(#y11):not(#y12):not(#y13):not(#y14):not(#y15):not(#y16):not(#y17):not(#y18):not(#y19):not(#y20):not(#y21):not(#y22):not(#y23):not(#y24):not(#y25):not(#y26):not(#y27):not(#y28):not(#y29):not(#y30):not(#y31):not(#y32):not(#y33):not(#y34):not(#y35):not(#y36):not(#y37):not(#y38):not(#y39):not(#y40):not(#y41):not(#y42):not(#y43):not(#y44):not(#y45):not(#y46):not(#y47):not(#y48):not(#y49){background:#4C8BC6!important;color:#fff!important;border-radius:50%}
+ .sb .mag-k span.k-p::before{background:#4C8BC6;width:8px;height:8px}
  .sb .mag-g .mag-d.x{opacity:.3}
  .sb .mag-g button.mag-d::before{display:none!important}
  .sb .mag-g .mag-d em.ad{position:absolute;top:3px;right:4px;width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5}
@@ -4265,12 +4267,12 @@ const box=document.createElement("div");box.className="mag";box.setAttribute("ar
 const mon=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7);
 let cur=new Date(today.getFullYear(),today.getMonth(),1),ws=mon(today),sel=null,wk=false;
 const esc2=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-const mine=()=>{const st=X.st;return ev.filter(x=>Array.isArray(st[x.id])&&st[x.id].length&&!hasS(x.id,"Fait"))};
+const mine=()=>{const st=X.st,UD=window.__UD?__UD():{},ok=x=>Array.isArray(st[x.id])&&st[x.id].length&&!hasS(x.id,"Fait"),dt=k=>{const[a,b,c]=k.split("-").map(Number);return new Date(a,b-1,c)};const o=ev.filter(ok).map(x=>UD[x.id]?{...x,s:dt(UD[x.id]),e:dt(UD[x.id]),pl:1}:x);(X.all||[]).forEach(x=>{if(UD[x.id]&&!ev.includes(x)&&ok(x))o.push({...x,s:dt(UD[x.id]),e:dt(UD[x.id]),pl:1})});return o};
 const one=x=>+x.s===+x.e,on=(x,d)=>x.s<=d&&d<=x.e,dd=d=>d.getDate()+" "+MC[d.getMonth()];
 const SK=new Set(ev.map(x=>x.s.getFullYear()*1e4+x.s.getMonth()*100+x.s.getDate()));
 const cell=(d,L)=>{const a=L.filter(x=>on(x,d)),c=[];if(SK.has(d.getFullYear()*1e4+d.getMonth()*100+d.getDate()))c.push("a");
   if(+d===+today)c.push("t");if(sel&&+d===+sel)c.push("sel");
-  const o=a.filter(one);if(o.some(x=>hasS(x.id,"Réservé")))c.push("r");else if(o.length)c.push("e");else if(a.some(x=>+x.e===+d&&!one(x)))c.push(a.some(x=>hasS(x.id,"Réservé"))?"r":"e");else if(a.length)c.push("g");
+  const o=a.filter(one);if(a.some(x=>x.pl))c.push("p");else if(o.some(x=>hasS(x.id,"Réservé")))c.push("r");else if(o.length)c.push("e");else if(a.some(x=>+x.e===+d&&!one(x)))c.push(a.some(x=>hasS(x.id,"Réservé"))?"r":"e");else if(a.length)c.push("g");
   if(d<today)c.push("x");
   return `<button type="button" class="mag-d ${c.join(" ")}" data-t="${+d}" aria-label="${d.getDate()} ${MO[d.getMonth()]}${a.length?" : "+a.length+" envie"+(a.length>1?"s":""):""}"${sel&&+d===+sel?' aria-pressed="true"':""}>${d.getDate()}${c.includes("a")?'<em class="ad"></em>':""}</button>`};
 const render=()=>{const L=mine();let g="LMMJVSD".split("").map(c=>`<i>${c}</i>`).join(""),lab;
@@ -4279,11 +4281,11 @@ const render=()=>{const L=mine();let g="LMMJVSD".split("").map(c=>`<i>${c}</i>`)
  let l;
  if(sel){const a=L.filter(x=>on(x,sel));l=`<p>${sel.getDate()} ${MO[sel.getMonth()]}</p>`+(a.length?a.slice(0,4).map(x=>`<button type="button" data-go="${esc2(x.id)}"><span>${one(x)?(hasS(x.id,"Réservé")?"Réservé":"Envie"):"jusqu'au "+dd(x.e)}</span> <b>${esc2(x.t)}</b></button>`).join(""):`<p style="text-transform:none;letter-spacing:0">Rien de prévu ce jour-là.</p>`)}
  else{const D14=new Date(today.getFullYear(),today.getMonth(),today.getDate()+14),D7=new Date(today.getFullYear(),today.getMonth(),today.getDate()+7);
-  const p1=L.filter(x=>x.e>=today&&(one(x)||hasS(x.id,"Réservé")||x.s>today)).map(x=>[x.s>today?x.s:today,dd(x.s>today?x.s:today)+(hasS(x.id,"Réservé")?" · réservé":""),x]).sort((a,b)=>a[0]-b[0]);
+  const p1=L.filter(x=>x.e>=today&&(one(x)||hasS(x.id,"Réservé")||x.s>today)).map(x=>[x.s>today?x.s:today,dd(x.s>today?x.s:today)+(x.pl?" · mon jour":hasS(x.id,"Réservé")?" · réservé":""),x]).sort((a,b)=>a[0]-b[0]);
   const p2=L.filter(x=>!one(x)&&!hasS(x.id,"Réservé")&&x.s<=today&&x.e>=today&&x.e<=D14).map(x=>[x.e,x.e<=D7?"Dernière semaine":"jusqu'au "+dd(x.e),x]).sort((a,b)=>a[0]-b[0]);
   const u=[...p1,...p2].slice(0,4);
-  l=u.length?`<p>À venir</p>`+u.map(([d,p,x])=>`<button type="button" data-go="${esc2(x.id)}"><span>${p}</span> <b>${esc2(x.t)}</b></button>`).join(""):`<p style="text-transform:none;letter-spacing:0;opacity:.8">Touche « Envie » sur un événement de l'Agenda : ses dates s'afficheront ici.</p>`}
- box.innerHTML=`<div class="mag-h"><button type="button" class="mag-a" data-m="-1" aria-label="${wk?"Deux semaines avant":"Mois précédent"}">‹</button><div style="text-align:center"><small>Mes dates</small><b>${lab}</b></div><button type="button" class="mag-a" data-m="1" aria-label="${wk?"Deux semaines après":"Mois suivant"}">›</button></div><div class="mag-g">${g}</div><div class="mag-k"><span>Envie</span><span class="k-r">Réservé</span><span class="k-g">Expo en cours</span><span class="k-a">Événement</span></div><div class="mag-l">${l}</div>`};
+  l=u.length?`<p>À venir</p>`+u.map(([d,p,x])=>`<button type="button" data-go="${esc2(x.id)}"><span>${p}</span> <b>${esc2(x.t)}</b></button>`).join(""):`<p style="text-transform:none;letter-spacing:0;opacity:.8">Choisis « Mon jour » sur tes envies : il s'affichera ici, avec les dates de l'Agenda.</p>`}
+ box.innerHTML=`<div class="mag-h"><button type="button" class="mag-a" data-m="-1" aria-label="${wk?"Deux semaines avant":"Mois précédent"}">‹</button><div style="text-align:center"><small>Mes dates</small><b>${lab}</b></div><button type="button" class="mag-a" data-m="1" aria-label="${wk?"Deux semaines après":"Mois suivant"}">›</button></div><div class="mag-g">${g}</div><div class="mag-k"><span>Envie</span><span class="k-p">Mon jour</span><span class="k-r">Réservé</span><span class="k-g">Expo en cours</span><span class="k-a">Événement</span></div><div class="mag-l">${l}</div>`};
 const fit=(n=0)=>{box.classList.remove("mag-nok","mag-nol","mag-hide");if(innerWidth<1100||!box.offsetHeight)return;
  if(wk&&n===0){wk=false;render();return fit(1)}
  const fr=[...document.querySelectorAll(".tpm")].map(b=>b.getBoundingClientRect()).filter(r=>r.width&&r.left<260);const top=fr.length?Math.min(...fr.map(r=>r.top)):innerHeight;
@@ -4302,7 +4304,7 @@ const tip=document.createElement("div");tip.className="tpm-tip";tip.hidden=true;
 const fabs=()=>{const big=innerWidth>=1100&&!document.body.classList.contains("on-home");document.body.classList.toggle("tpm-row",big);let k=0;document.querySelectorAll("body > .tpm").forEach(b=>{if(!b.dataset.tip)b.dataset.tip=b.textContent.trim();b.setAttribute("aria-label",b.dataset.tip);if(big&&getComputedStyle(b).display!=="none"){b.style.setProperty("left",(28+k*52)+"px","important");k++}else b.style.removeProperty("left")})};
 document.addEventListener("mouseover",e=>{const b=e.target.closest&&e.target.closest("body.tpm-row > .tpm");if(!b){tip.hidden=true;return}const r=b.getBoundingClientRect();tip.textContent=b.dataset.tip||"";tip.hidden=false;tip.style.left=Math.max(8,r.left)+"px";tip.style.top=(r.top-34)+"px"});
 document.addEventListener("focusin",e=>{const b=e.target.closest&&e.target.closest("body.tpm-row > .tpm");if(b){const r=b.getBoundingClientRect();tip.textContent=b.dataset.tip||"";tip.hidden=false;tip.style.left=Math.max(8,r.left)+"px";tip.style.top=(r.top-34)+"px"}else tip.hidden=true});
-document.addEventListener("click",e=>{if(!box.contains(e.target))setTimeout(draw,60)});
+document.addEventListener("click",e=>{if(!box.contains(e.target))setTimeout(draw,60)});document.addEventListener("pef:dates",()=>setTimeout(draw,30));
 addEventListener("resize",()=>{fabs();fit()});new MutationObserver(()=>{setTimeout(()=>{fabs();fit()},50);setTimeout(()=>{fabs();fit()},700)}).observe(document.body,{attributes:true,attributeFilter:["class"]});
 fabs();draw();setTimeout(()=>{fabs();fit()},800)})
 /* Cartes : un clic sur l'étiquette mène à la fiche */
@@ -4310,12 +4312,12 @@ window.pinGo=(e,id)=>{const el=e.popup&&e.popup.getElement();if(!el)return;el.cl
 </script>
 <style id="maj22">
 /* Envies : petits cœurs blancs à la place des étoiles, repère bleu avec un cœur */
-.mq-env i:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39){font-size:0!important;display:inline-block!important;width:13px!important;height:12px!important;vertical-align:middle!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath fill='%23fff' d='M12 21C5 15.5 1 11.8 1 7.2 1 3.8 3.6 1.2 6.8 1.2c2.1 0 4 1.1 5.2 2.8 1.2-1.7 3.1-2.8 5.2-2.8 3.2 0 5.8 2.6 5.8 6 0 4.6-4 8.3-11 13.8z'/%3E%3C/svg%3E") center/contain no-repeat!important;margin:0 11px!important}
+.mq-env i:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39){font-size:0!important;display:inline-block!important;width:13px!important;height:12px!important;vertical-align:middle!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath fill='%23fff' d='M12 21C5 15.5 1 11.8 1 7.2 1 3.8 3.6 1.2 6.8 1.2c2.1 0 4 1.1 5.2 2.8 1.2-1.7 3.1-2.8 5.2-2.8 3.2 0 5.8 2.6 5.8 6 0 4.6-4 8.3-11 13.8z'/%3E%3C/svg%3E") center/contain no-repeat!important;margin:0 17px 0 4px!important;padding:0!important}
 :root .sb button[data-v=mes]:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39)::before{width:16px!important;background:#4C8BC6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath fill='%23fff' d='M12 21C5 15.5 1 11.8 1 7.2 1 3.8 3.6 1.2 6.8 1.2c2.1 0 4 1.1 5.2 2.8 1.2-1.7 3.1-2.8 5.2-2.8 3.2 0 5.8 2.6 5.8 6 0 4.6-4 8.3-11 13.8z'/%3E%3C/svg%3E") center/9px 8px no-repeat!important}
 /* Partage */
 .pef-sh:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39){font:600 13px/1 "Instrument Sans",Arial,sans-serif!important;letter-spacing:.02em!important;color:#380A04!important;background:transparent!important;border:1px solid #380A04!important;border-radius:999px!important;padding:9px 16px 9px 36px!important;cursor:pointer!important;position:relative!important;min-height:0!important;width:auto!important;height:auto!important;text-transform:none!important;box-shadow:none!important}
 .pef-sh:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39)::before{content:""!important;position:absolute!important;left:14px!important;top:50%!important;width:14px!important;height:14px!important;margin-top:-7px!important;background:currentColor!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6'/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6'/%3E%3C/svg%3E") center/contain no-repeat!important;opacity:1!important;display:block!important;animation:none!important;transform:none!important}
-.pef-sh:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39):hover{background:#380A04!important;color:#F6F3EF!important}
+.pef-sh:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39):hover,.pef-sh:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39):focus-visible{background:#380A04!important;color:#F6F3EF!important;border-color:#380A04!important}
 .pef-sh[aria-busy=true]:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39){opacity:.55!important;cursor:progress!important}
 .j3-btns .j4-share:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39){margin:0!important;font-size:13px!important}
 .pl-share:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39){display:inline-block!important;margin:10px 0 4px!important}
@@ -4328,12 +4330,41 @@ body.on-home .pef-site{display:block;margin:26px 0 30px;font:400 15px/1.5 "Instr
 .pef-site b{display:block;font:700 13px/1.2 "Instrument Sans",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
 .pef-site ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .pef-site li a,.pef-site li button{display:inline-flex;align-items:center;gap:7px;font:600 13.5px/1 "Instrument Sans",Arial,sans-serif;color:#380A04;background:transparent;border:1px solid rgba(56,10,4,.35);border-radius:999px;padding:8px 13px;text-decoration:none;cursor:pointer}
-.pef-site li a:hover,.pef-site li button:hover{border-color:#380A04;background:#380A04;color:#F6F3EF}
+:root body .pef-site li a:hover:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39),:root body .pef-site li button:hover:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39),:root body .pef-site li a:focus-visible:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39),:root body .pef-site li button:focus-visible:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39){border-color:#380A04!important;background:#380A04!important;color:#F6F3EF!important}
+:root body .pef-site li a:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39),:root body .pef-site li button:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39){color:#380A04!important}
+:root body .pef-site li a:hover:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39) *,:root body .pef-site li button:hover:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39) *{color:#F6F3EF!important}
 .pef-site svg{width:15px;height:15px;flex:none}
+@media(min-width:1100px){
+ body.on-home .pef-site{position:absolute;right:0;top:70px;width:290px;margin:0}
+ body.on-home .pef-site b{margin:0 0 12px}
+ body.on-home .pef-site ul{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ body.on-home .pef-site li a,body.on-home .pef-site li button{width:100%;box-sizing:border-box;padding:7px 13px}
+}
+
+/* Jauges */
+.mch{display:none}
+@media(min-width:1100px){body:not(.on-home):not(.on-mes) .sb .mch:not([hidden]){display:block;width:206px;margin:18px 0 0;padding:12px 0 0;border-top:1px solid #380A04;color:#380A04;font-family:"Instrument Sans",Arial,sans-serif}}
+.mch.mch-hide{visibility:hidden}
+.mch-h{margin:0 0 12px}.mch-h small{display:block;font:500 10px/1.2 "Instrument Sans",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.75}.mch-h b{display:block;font:800 15px/1.2 "Bricolage Grotesque",sans-serif;margin-top:3px}.mch-h span{display:block;font:500 11px/1.3 "Instrument Sans",Arial,sans-serif;margin-top:3px;opacity:.8}
+.mch-st{position:relative;padding-bottom:2px}
+.mch-b{background:var(--c);position:absolute;bottom:0;box-sizing:border-box;border-radius:9px;padding:9px 10px;overflow:hidden;animation:mchIn .5s cubic-bezier(.2,1.2,.4,1) both}
+.mch-b:nth-child(2){animation-delay:.06s}.mch-b:nth-child(3){animation-delay:.12s}.mch-b:nth-child(4){animation-delay:.18s}.mch-b:nth-child(5){animation-delay:.24s}
+@keyframes mchIn{from{opacity:0;transform:translateY(10px)}}
+.mch-b b{display:block;font:800 21px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
+.mch-b span{display:block;margin-top:3px;font:600 11px/1.2 "Instrument Sans",Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mch-b em{display:block;margin-top:2px;font:500 10px/1.2 "Instrument Sans",Arial,sans-serif;font-style:normal;opacity:.8}
+.mch-0 .mch-b{background:transparent!important;box-shadow:none!important;border:1.5px dashed rgba(56,10,4,.35);color:rgba(56,10,4,.6)}
+.mch-e{margin:10px 0 0;font:400 11.5px/1.45 "Instrument Sans",Arial,sans-serif;opacity:.8}
+@media(prefers-reduced-motion:reduce){.mch-b{animation:none}}
 /* Export agenda */
 .pef-ics:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39){display:block!important;margin:12px 0 0!important;padding:0!important;background:none!important;border:0!important;font:600 12px/1.35 "Instrument Sans",Arial,sans-serif!important;color:#380A04!important;text-decoration:underline!important;text-underline-offset:3px!important;cursor:pointer!important;text-align:left!important;width:auto!important;height:auto!important;min-height:0!important}
 .pef-ics:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39)::before,.pef-ics:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39)::after{display:none!important;content:none!important}
 .pef-icsm{display:none}
+.pef-dt:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39){display:flex!important;align-items:center;gap:10px;margin:10px 0 0;font:600 12px/1 "Instrument Sans",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#380A04}
+.pef-dt input{font:500 14px/1 "Instrument Sans",Arial,sans-serif;letter-spacing:0;text-transform:none;color:#380A04;background:transparent;border:1px solid rgba(56,10,4,.4);border-radius:0;padding:6px 8px;min-height:34px}
+.pef-dt input:focus{outline:2px solid #4C8BC6;outline-offset:1px}
+.pef-dx{background:none;border:0;font-size:20px;line-height:1;color:#380A04;cursor:pointer;padding:0 4px}
+.pef-icsm p{margin:6px 0 0;font:400 13px/1.45 "Instrument Sans",Arial,sans-serif;color:#6B5F58;max-width:640px}
 body.on-mes .pef-icsm.on{display:block;padding:14px clamp(20px,2.6vw,44px) 0}
 body.on-mes .pef-icsm .pef-ics:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10):not(#z11):not(#z12):not(#z13):not(#z14):not(#z15):not(#z16):not(#z17):not(#z18):not(#z19):not(#z20):not(#z21):not(#z22):not(#z23):not(#z24):not(#z25):not(#z26):not(#z27):not(#z28):not(#z29):not(#z30):not(#z31):not(#z32):not(#z33):not(#z34):not(#z35):not(#z36):not(#z37):not(#z38):not(#z39){font-size:14px!important}
 .pef-msg{display:block;margin:6px 0 0;font:400 12px/1.4 "Instrument Sans",Arial,sans-serif;color:#6B5F58}
@@ -4356,13 +4387,18 @@ const head=(x,o)=>{logo(x,M,M,104);x.fillStyle=INK;x.font=`700 26px ${BRIC}`;x.f
 const foot=(x,t)=>{x.fillStyle=GR;x.font=`500 22px ${SANS}`;x.save();x.letterSpacing="3px";const s=t.toUpperCase(),w=x.measureText(s).width;x.fillText(s,W-M-w,H-64);x.restore()};
 const dot=(x,a,b,n,red,r=21)=>{x.fillStyle=red?RED:INK;x.beginPath();x.arc(a,b,r,0,7);x.fill();x.fillStyle="#fff";x.font=`700 ${Math.round(r*1.05)}px ${BRIC}`;const w=x.measureText(n).width;x.fillText(n,a-w/2,b+r*.37)};
 const EAT=/déjeuner|dîner|apéro|goûter|table|café|verre/i;
-const prog=o=>{const[c,x]=mk();let y=head(x,o)+64;
- const S=o.steps,avail=H-150-y,per=Math.min(160,avail/S.length),big=per>=125,X=M+190;
- S.forEach((s,i)=>{const y0=y+i*per;dot(x,M+20,y0+22,String(i+1),EAT.test(s.kind||""),19);
-  x.fillStyle=INK;x.font=`700 ${big?28:25}px ${BRIC}`;x.fillText(s.h||"",M+56,y0+32);
-  x.fillStyle=GR;x.font=`600 ${big?16:15}px ${SANS}`;x.save();x.letterSpacing="2px";wrap(x,(s.kind||"").toUpperCase(),120,2).forEach((l,k)=>x.fillText(l,M+56,y0+62+k*22));x.restore();
-  x.fillStyle=INK;x.font=`italic 600 ${big?38:33}px ${SER}`;x.fillText(wrap(x,s.t,W-X-M,1)[0],X,y0+34);
-  x.fillStyle=GR;x.font=`400 ${big?24:22}px ${SANS}`;wrap(x,s.d,W-X-M,big?2:1).forEach((l,k)=>x.fillText(l,X,y0+74+k*32))});
+const prog=o=>{const[c,x]=mk();let y=head(x,o)+64;const S=o.steps,X=M+190,TW=W-X-M,avail=H-140-y;
+ const lay=cp=>{const f={nm:cp?32:38,ds:cp?21:24,lh:cp?29:32,li:cp?27:30,lg:cp?40:46,gap:cp?26:40,dl:cp?1:2};x.font=`400 ${f.ds}px ${SANS}`;
+  const hs=S.map(s=>{const L=s.d?wrap(x,s.d,TW,s.list?1:f.dl):[];return 44+L.length*f.lh+(s.list?s.list.length*f.lg:0)});return[f,hs,hs.reduce((a,b)=>a+b,0)+f.gap*(S.length-1)]};
+ let[f,hs,tot]=lay(false);if(tot>avail)[f,hs,tot]=lay(true);let gap=f.gap;if(tot<avail&&S.length>1)gap=Math.min(f.gap+40,f.gap+(avail-tot)/(S.length-1)*.5);
+ S.forEach((s,i)=>{const y0=y;dot(x,M+20,y0+22,String(i+1),EAT.test(s.kind||""),19);
+  x.fillStyle=INK;x.font=`700 27px ${BRIC}`;x.fillText(s.h||"",M+56,y0+32);
+  x.fillStyle=GR;x.font=`600 15px ${SANS}`;x.save();x.letterSpacing="2px";wrap(x,(s.kind||"").toUpperCase(),120,2).forEach((l,k)=>x.fillText(l,M+56,y0+60+k*22));x.restore();
+  x.fillStyle=INK;x.font=`italic 600 ${f.nm}px ${SER}`;x.fillText(wrap(x,s.t,TW,1)[0],X,y0+34);let yy=y0+34;
+  x.fillStyle=GR;x.font=`400 ${f.ds}px ${SANS}`;if(s.d)wrap(x,s.d,TW,s.list?1:f.dl).forEach(l=>{yy+=f.lh+(yy===y0+34?6:0);x.fillText(l,X,yy)});
+  (s.list||[]).forEach(r=>{yy+=f.lg;x.fillStyle=RED;x.beginPath();x.arc(X+5,yy-9,4,0,7);x.fill();x.fillStyle=INK;x.font=`italic 600 ${f.li}px ${SER}`;const nm=wrap(x,r.t,TW-24,1)[0];x.fillText(nm,X+22,yy);
+   const w=x.measureText(nm).width;if(r.d){x.fillStyle=GR;x.font=`400 ${f.ds-2}px ${SANS}`;const rest=TW-24-w-18;if(rest>80)x.fillText(wrap(x,r.d,rest,1)[0],X+22+w+18,yy)}});
+  y+=hs[i]+gap});
  foot(x,o.foot||"Le programme");return c};
 const map=(o,sk)=>{const[c,x]=mk();const top=head(x,o)+40;
  const nums=[];(o.path||"").replace(/-?\d+(\.\d+)?/g,m=>{nums.push(+m)});const P=[];for(let i=0;i+1<nums.length;i+=2)P.push([nums[i],nums[i+1]]);o.stops.forEach(s=>P.push([s.x,s.y]));
@@ -4422,7 +4458,7 @@ const pShare=async b=>{const sec=b.closest(".pl-d");if(!sec)return;busy(b,true);
  try{await document.fonts.ready;await PEFshare.ready();
   const dt=sec.querySelector(".pl-dt");const day=dt?[...dt.childNodes].filter(n=>!(n.tagName==="SMALL")).map(n=>n.textContent).join("").trim():"Ma sortie";
   const steps=[];sec.querySelectorAll(".pl-tl > li.pl-stop").forEach(li=>{const tm=li.querySelector("time"),nm=li.querySelector("div > b");if(!nm)return;
-   if(li.classList.contains("pl-meal")){const r=li.querySelector(".pl-r li b"),sp=li.querySelector(".pl-r li span");steps.push({h:tm?tm.textContent:"",kind:nm.textContent,t:r?r.textContent.replace(/^♥\s*/,""):nm.textContent,d:sp?sp.textContent:""})}
+   if(li.classList.contains("pl-meal")){const rs=[...li.querySelectorAll(".pl-r > li")].map(r=>{const rb=r.querySelector("b"),rp=r.querySelector("span");return{t:rb?rb.textContent.replace(/^♥\s*/,""):"",d:rp?rp.textContent:""}}).filter(r=>r.t);const sub=li.querySelector("div > span");if(!rs.length)return;steps.push({h:tm?tm.textContent:"",kind:nm.textContent,t:sub&&sub.textContent.trim()?sub.textContent.trim():nm.textContent,list:rs})}
    else{const w=li.querySelector("div > span");steps.push({h:tm?tm.textContent:"",kind:"Sortie",t:nm.textContent,d:w?w.textContent:""})}});
   if(!steps.length)return;
   const day2=day.charAt(0).toUpperCase()+day.slice(1);const C=[PEFshare.prog({kicker:"Ma sortie",title:day2,date:"Préparée avec « Aide-moi à planifier »",steps,foot:"Le programme"})];
@@ -4447,26 +4483,59 @@ const site=document.createElement("div");site.className="pef-site";
 site.innerHTML=`<b>Partager le site</b><ul>${navigator.share&&mob?`<li><button type="button" data-k="nat">${I.sh}Partager…</button></li>`:""}${L.map(([k,n,u])=>`<li><a href="${u}"${/^https/.test(u)?' target="_blank" rel="noopener"':""} aria-label="Partager sur ${n}">${I[k]}${n}</a></li>`).join("")}<li><button type="button" data-k="cp">${I.cp}Copier le lien</button></li></ul>`;
 const v=document.querySelector(".m2v");if(v)v.after(site);else{const p=document.querySelector(".m2p");p&&p.after(site)}
 site.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.k==="nat"){try{await navigator.share({title:"Paris est une fête",text:INTRO,url:SITE})}catch(x){}}else if(b.dataset.k==="cp"){const ok=await copy(SITE);const t=b.lastChild;const o=t.textContent;t.textContent=ok?"Lien copié !":SITE;setTimeout(()=>t.textContent=o,2200)}});
+
+/* --- Jauges « Tes goûts » : blocs empilés, d'après les filtres de chaque onglet --- */
+(()=>{const sb=document.querySelector(".sb");if(!sb)return;const box=document.createElement("div");box.className="mch";sb.appendChild(box);
+ const PAL=[["#E4573F","#380A04"],["#BDB4E3","#380A04"],["#C9AE12","#380A04"],["#4C8BC6","#F6F3EF"],["#D8739A","#380A04"],["#2E9E68","#F6F3EF"],["#6F9A7E","#1B1B1B"],["#380A04","#F6F3EF"]];
+ const FAMK=(X.FAM||[]).map(f=>[f[0],f[1]]),SPK={run:"Course à pied",tennis:"Tennis",hike:"Randonnée",velo:"Vélo"},RG=Object.fromEntries((X.RGN||[]).map(a=>[a[0],a[1]]));
+ const fam=x=>{const f=FAMK.find(([k])=>X.famOk(x,k));return f?f[1]:"Autres"};
+ const CFG={agenda:["Agenda",X.ev,fam],bars:["Bars & salles",X.bars,x=>(X.Z||{})[x.z]||"Ailleurs"],lieux:["Marchés & lieux insolites",X.lieux,x=>x.jo?"Marchés et brocantes":"Lieux insolites"],lv:["Lire & voir",X.lvs,x=>x.ty==="Cinéma"?"Cinémas":x.ty==="Librairie"?"Librairies":x.ty||"Autres"],restos:["Restaurants",X.restos,x=>RG[X.rGen(x)]||"Autres"],sport:["In corpore sano",X.sports,x=>SPK[x.k]||"Autres"]};
+ const SEC=[["Agenda",X.ev],["Bars & salles",X.bars],["Marchés & lieux",X.lieux],["Lire & voir",X.lvs],["Restaurants",X.restos],["In corpore sano",X.sports]];
+ const tab=()=>{const b=document.querySelector('nav.tabs [aria-selected="true"]');return b?b.dataset.v:""};
+ const esc4=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+ let small=false;
+ const draw=()=>{const v=tab(),st=X.st;if(!v||v==="mes"||document.body.classList.contains("on-home")||document.body.classList.contains("on-mes")){box.hidden=true;return}box.hidden=false;
+  const has=x=>Array.isArray(st[x.id])&&st[x.id].length;const G={};let title;
+  const add=(k,x)=>{const g=G[k]||(G[k]={n:0,f:0});g.n++;if(X.hasS(x.id,"Fait"))g.f++};
+  if(CFG[v]){const[t,pool,key]=CFG[v];title=t;(pool||[]).forEach(x=>{if(has(x))add(key(x),x)})}else{title="Toutes tes sorties";SEC.forEach(([n,pool])=>(pool||[]).forEach(x=>{if(has(x))add(n,x)}))}
+  let rows=Object.entries(G).sort((a,b)=>b[1].n-a[1].n||a[0].localeCompare(b[0]));const MAX=small?4:5;if(rows.length>MAX){const r=rows.slice(MAX-1).reduce((a,[,g])=>({n:a.n+g.n,f:a.f+g.f}),{n:0,f:0});rows=[...rows.slice(0,MAX-1),["Autres",r]]}
+  const tot=rows.reduce((a,[,g])=>a+g.n,0),fait=rows.reduce((a,[,g])=>a+g.f,0);
+  let html=`<div class="mch-h"><small>Tes goûts</small><b>${esc4(title)}</b>${tot?`<span>${tot} coup${tot>1?"s":""} de cœur${fait?` · ${fait} fait${fait>1?"s":""}`:""}</span>`:""}</div>`;
+  if(!tot){html+=`<div class="mch-st mch-0" style="height:132px"><div class="mch-b" style="top:0;right:0;width:64%"><b>?</b><span>Ton premier</span></div><div class="mch-b" style="top:60px;left:0;width:60%"><b>?</b><span>…et les suivants</span></div></div><p class="mch-e">Touche le cœur, « Réservé » ou « Fait » sur les fiches : tes goûts se dessineront ici.</p>`}
+  else{const pcts=rows.map(([,g])=>Math.round(g.n/tot*100));const d=100-pcts.reduce((a,b)=>a+b,0);pcts[0]+=d;
+   const step=small?44:60,lastH=small?56:72,H=step*(rows.length-1)+lastH;html+=`<div class="mch-st" style="height:${H}px">${rows.map(([k,g],i)=>{const[bg,fg]=PAL[i%PAL.length];const em=g.f&&!small;const w=[64,56,66,62,58][i%5],right=i%2===0;
+    return `<div class="mch-b" style="top:${i*step}px;width:${w}%;${right?"right:0":"left:0"};--c:${bg};color:${fg};z-index:${i+1}" title="${esc4(k)} : ${g.n}${g.f?` (${g.f} fait${g.f>1?"s":""})`:""}"><b>${pcts[i]}%</b><span>${esc4(k)}</span>${em?`<em>${g.f} fait${g.f>1?"s":""}</em>`:""}</div>`}).join("")}</div>`}
+  if(box.__h!==html){box.__h=html;box.innerHTML=html}fit()};
+ const fit=()=>{box.classList.remove("mch-hide");if(innerWidth<1100||box.hidden||!box.offsetHeight)return;const fr=[...document.querySelectorAll("body > .tpm")].map(b=>b.getBoundingClientRect()).filter(r=>r.width&&r.left<260);const top=fr.length?Math.min(...fr.map(r=>r.top)):innerHeight;const over=()=>box.getBoundingClientRect().bottom>top-12;
+  if(over()&&!small){small=true;draw();return}if(!over()&&small&&box.getBoundingClientRect().bottom<top-140){small=false;draw();return}if(over())box.classList.add("mch-hide")};
+ draw();document.addEventListener("click",()=>setTimeout(draw,80));new MutationObserver(()=>setTimeout(draw,60)).observe(document.body,{attributes:true,attributeFilter:["class"]});addEventListener("resize",()=>{small=false;setTimeout(draw,100)});setTimeout(draw,900)})();
 /* --- Exporter mes envies vers mon agenda (.ics) --- */
 const pad=n=>String(n).padStart(2,"0"),dk=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
 const esc3=t=>String(t||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");
 const fold=l=>{const o=[];let s=l;while(s.length>72){o.push(s.slice(0,72));s=" "+s.slice(72)}o.push(s);return o.join("\r\n")};
-const ics=()=>{const st=X.st,today=X.today;const L2=X.ev.filter(x=>Array.isArray(st[x.id])&&st[x.id].length&&!X.hasS(x.id,"Fait")&&x.s&&x.e&&x.e>=today);
+const UDK="sorties27dates";window.__UD=()=>{try{return JSON.parse(localStorage.getItem(UDK)||"{}")||{}}catch(e){return{}}};
+const setUD=(id,v)=>{const o=__UD();if(v)o[id]=v;else delete o[id];try{localStorage.setItem(UDK,JSON.stringify(o))}catch(e){}document.dispatchEvent(new Event("pef:dates"))};
+const byId=id=>(X.all||[]).find(x=>x.id===id);
+const ics=()=>{const st=X.st,UD=__UD(),tk=dk(X.today);const L2=Object.keys(UD).map(id=>[byId(id),UD[id]]).filter(([x,d])=>x&&Array.isArray(st[x.id])&&st[x.id].length&&!X.hasS(x.id,"Fait")&&d.replace(/-/g,"")>=tk).sort((a,b)=>a[1]<b[1]?-1:1);
  if(!L2.length)return null;const now=new Date(),stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+"T"+pad(now.getUTCHours())+pad(now.getUTCMinutes())+"00Z";
  const out=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Paris est une fete//Mes envies//FR","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:Mes envies · Paris est une fête","X-WR-TIMEZONE:Europe/Paris"];
- L2.forEach(x=>{const e1=new Date(x.e.getFullYear(),x.e.getMonth(),x.e.getDate()+1),res=X.hasS(x.id,"Réservé"),one=+x.s===+x.e;
-  const desc=[res?"Réservé":"Dans mes envies",x.why||"",one?"":"Jusqu'au "+x.e.toLocaleDateString("fr-FR",{day:"numeric",month:"long"}),x.u||"",SITE].filter(Boolean).join("\n");
-  ["BEGIN:VEVENT","UID:"+String(x.id).replace(/[^\w-]/g,"")+"@parisestunefete.com","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+dk(x.s),"DTEND;VALUE=DATE:"+dk(e1),"SUMMARY:"+esc3((res?"✓ ":"♥ ")+x.t),"LOCATION:"+esc3(x.w),"DESCRIPTION:"+esc3(desc),"TRANSP:TRANSPARENT","END:VEVENT"].forEach(l=>out.push(fold(l)))});
+ L2.forEach(([x,d])=>{const[a,b,c]=d.split("-").map(Number),d0=new Date(a,b-1,c),d1=new Date(a,b-1,c+1),res=X.hasS(x.id,"Réservé");
+  const where=x.ad?x.w+", "+x.ad:x.w;const desc=[res?"Réservé":"Dans mes envies",x.why||"",x.s&&x.e&&+x.s!==+x.e?"Jusqu'au "+x.e.toLocaleDateString("fr-FR",{day:"numeric",month:"long"}):"",x.url||x.u||"",SITE].filter(Boolean).join("\n");
+  ["BEGIN:VEVENT","UID:"+String(x.id).replace(/[^\w-]/g,"")+"-"+d.replace(/-/g,"")+"@parisestunefete.com","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+dk(d0),"DTEND;VALUE=DATE:"+dk(d1),"SUMMARY:"+esc3((res?"✓ ":"♥ ")+x.t),"LOCATION:"+esc3(where),"DESCRIPTION:"+esc3(desc),"TRANSP:TRANSPARENT","END:VEVENT"].forEach(l=>out.push(fold(l)))});
  out.push("END:VCALENDAR");return[out.join("\r\n")+"\r\n",L2.length]};
+/* --- « Mon jour » sur chaque envie (onglet Envies) --- */
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const dtRow=()=>{if(!document.body.classList.contains("on-mes"))return;const UD=__UD();document.querySelectorAll("#main .st").forEach(stb=>{const bt=stb.querySelector("button[data-id]");if(!bt||stb.nextElementSibling&&stb.nextElementSibling.classList.contains("pef-dt"))return;const id=bt.dataset.id,x=byId(id);if(!x)return;
+  const mn=x.s&&x.s>X.today?x.s:X.today,mx=x.e&&!x.noEnd?x.e:null;if(mx&&mx<X.today)return;
+  const w=document.createElement("label");w.className="pef-dt";w.innerHTML=`<span>Mon jour</span><input type="date" min="${iso(mn)}"${mx?` max="${iso(mx)}"`:""} value="${UD[id]||""}" aria-label="Le jour où je veux y aller : ${x.t.replace(/"/g,"&quot;")}"><button type="button" class="pef-dx" aria-label="Effacer la date"${UD[id]?"":" hidden"}>×</button>`;
+  const inp=w.querySelector("input"),cx=w.querySelector(".pef-dx");inp.addEventListener("change",()=>{setUD(id,inp.value);cx.hidden=!inp.value});cx.addEventListener("click",e=>{e.preventDefault();inp.value="";setUD(id,"");cx.hidden=true});stb.after(w)})};
+new MutationObserver(()=>setTimeout(dtRow,30)).observe(document.getElementById("main")||document.body,{childList:true,subtree:true});new MutationObserver(()=>setTimeout(dtRow,60)).observe(document.body,{attributes:true,attributeFilter:["class"]});dtRow();
 const icsGo=b=>{const r=ics();let m=b.parentElement.querySelector(".pef-msg");if(!m){m=document.createElement("span");m.className="pef-msg";b.after(m)}
- if(!r){m.textContent="Aucune envie datée à venir : touche le cœur d'un événement de l'Agenda.";return}
- dl(new Blob([r[0]],{type:"text/calendar;charset=utf-8"}),"mes-envies-paris-est-une-fete.ics");m.textContent=`${r[1]} date${r[1]>1?"s":""} exportée${r[1]>1?"s":""}. Ouvre le fichier pour l'ajouter à ton agenda (Apple, Samsung, Outlook) ; pour Google Agenda, importe-le depuis calendar.google.com.`};
+ if(!r){m.textContent="Choisis d'abord « Mon jour » sur une ou plusieurs envies ci-dessous : elles iront dans ton agenda à cette date.";return}
+ dl(new Blob([r[0]],{type:"text/calendar;charset=utf-8"}),"mes-envies-paris-est-une-fete.ics");m.textContent=`${r[1]} envie${r[1]>1?"s":""} exportée${r[1]>1?"s":""}. Ouvre le fichier pour l'ajouter à ton agenda (Apple, Samsung, Outlook) ; pour Google Agenda, importe-le depuis calendar.google.com.`};
 const mkB=()=>{const b=document.createElement("button");b.type="button";b.className="pef-ics";b.textContent="Exporter mes envies vers mon agenda";b.addEventListener("click",()=>icsGo(b));return b};
-const putSb=()=>{const g=document.querySelector(".sb .mag");if(g&&!g.querySelector(".pef-ics"))g.appendChild(mkB())};
-putSb();new MutationObserver(putSb).observe(document.querySelector(".sb")||document.body,{childList:true,subtree:true});
-const mobB=document.createElement("div");mobB.className="pef-icsm";mobB.appendChild(mkB());const mn=document.getElementById("main");if(mn)mn.before(mobB);
-const icsVis=()=>{const g=document.querySelector(".sb .mag");const sbOn=g&&getComputedStyle(g).display!=="none"&&g.offsetParent!==null;mobB.classList.toggle("on",!sbOn)};
-icsVis();addEventListener("resize",icsVis);new MutationObserver(icsVis).observe(document.body,{attributes:true,attributeFilter:["class"]});
+const mobB=document.createElement("div");mobB.className="pef-icsm";mobB.appendChild(mkB());mobB.insertAdjacentHTML("beforeend","<p>Choisis « Mon jour » sur tes envies, puis exporte-les : chacune arrive dans ton agenda le jour prévu.</p>");const mn=document.getElementById("main");if(mn)mn.before(mobB);
+mobB.classList.add("on");
 });
 </script>
 </body></html>
