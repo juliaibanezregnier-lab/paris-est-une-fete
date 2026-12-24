@@ -1529,44 +1529,49 @@ body.nd .st button[data-s=Fait][aria-pressed=true]:not(#nd-a):not(#nd-b)::before
 body.nd[data-p=sport] .st button[data-s=Fait][aria-pressed=true]:not(#nd-a):not(#nd-b)::before{background:#111!important;border-color:#111!important}
 
 #nd-acct{display:none!important}
-body.nd[data-p=mes] #nd-acct:not(#nd-a){display:block!important;padding:0 44px 34px!important;scroll-margin-top:90px!important}
-body.nd #nd-acct .nd-acct-in{border-top:1px solid #111!important;padding-top:18px!important;display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;gap:0 40px!important;align-items:start!important}
-body.nd #nd-acct .nd-acct-in > :not(h2){grid-column:2!important}
-body.nd #nd-acct .nd-acct-in > :not(h2) + :not(h2){margin-top:12px!important}
-body.nd #nd-acct h2{grid-row:1/span 9!important;margin:0!important;font:400 clamp(34px,3.4vw,48px)/.98 "Instrument Serif",Georgia,serif!important;letter-spacing:-.02em!important;color:#111!important}
-body.nd #nd-acct p{margin:0!important;max-width:620px!important;font:300 15px/1.45 "Inter Tight",Arial,sans-serif!important;color:#111!important}
-body.nd #nd-acct p b{font-weight:600!important}
-body.nd #nd-acct .nd-acct-f:not(#nd-a){display:flex!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:10px 18px!important;margin:6px 0 0!important;max-width:620px!important}
+body.nd[data-p=home] #nd-acct:not(#nd-a){display:block!important;position:relative!important;margin:34px 0 0!important;padding:16px 0 30px!important;background:transparent!important;border-top:1px solid #111!important;color:#111!important;scroll-margin-top:20px!important;max-width:640px!important}
+@media (min-width:1000px){body.nd[data-p=home] #nd-home .nd-l:not(#nd-a){overflow-y:auto!important;scrollbar-width:none!important;overscroll-behavior:contain!important}body.nd[data-p=home] #nd-home .nd-l::-webkit-scrollbar{display:none!important}}
+body.nd #nd-acct .nd-acct-in{display:block!important}
+body.nd #nd-acct .nd-acct-k{display:none!important;margin:0 0 14px!important;text-align:right!important;font:400 12px/1.2 "Courier Prime",monospace!important;color:#111!important}
+body.nd #nd-acct h2{margin:0 0 10px!important;font:400 clamp(28px,2.4vw,34px)/1 "Instrument Serif",Georgia,serif!important;letter-spacing:-.02em!important;color:#111!important;text-transform:none!important}
+body.nd #nd-acct p{margin:0 0 12px!important;max-width:620px!important;font:300 15px/1.45 "Inter Tight",Arial,sans-serif!important;color:#111!important}
+body.nd #nd-acct p b{font-weight:600!important;word-break:break-word!important}
+body.nd #nd-acct .nd-acct-f:not(#nd-a){display:flex!important;flex-wrap:wrap!important;align-items:flex-end!important;gap:10px 18px!important;margin:4px 0 12px!important;max-width:620px!important}
 body.nd #nd-acct .nd-acct-l{flex-basis:100%!important;font:400 11px/1 "Courier Prime",monospace!important;letter-spacing:.06em!important;text-transform:uppercase!important;color:#111!important}
-body.nd #nd-acct input:not(#nd-a){flex:1 1 240px!important;min-width:0!important;box-sizing:border-box!important;height:44px!important;padding:0 2px!important;border:0!important;border-bottom:1px solid #111!important;border-radius:0!important;background:transparent!important;font:400 17px/1 "Inter Tight",Arial,sans-serif!important;color:#111!important;outline:none!important;box-shadow:none!important}
+body.nd #nd-acct input:not(#nd-a){flex:1 1 220px!important;min-width:0!important;box-sizing:border-box!important;height:44px!important;padding:0 2px!important;border:0!important;border-bottom:1px solid #111!important;border-radius:0!important;background:transparent!important;font:300 16px/1 "Inter Tight",Arial,sans-serif!important;color:#111!important;outline:none!important;box-shadow:none!important}
 body.nd #nd-acct input:focus{border-bottom-width:2px!important}
-body.nd #nd-acct button:not(#nd-a){all:unset!important;cursor:pointer!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;min-height:44px!important;font:400 14px/1 "Gloock",Georgia,serif!important;letter-spacing:.07em!important;text-transform:uppercase!important;color:#111!important;border-bottom:1px solid #111!important;padding:0 0 1px!important}
-body.nd #nd-acct button:hover{color:var(--hov)!important;border-color:var(--hov)!important}
+body.nd #nd-acct button:not(#nd-a){all:unset!important;cursor:pointer!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;min-height:44px!important;font:400 14px/1.35 "Inter Tight",Arial,sans-serif!important;color:#111!important;text-decoration:underline!important;text-underline-offset:3px!important}
+body.nd #nd-acct button:hover{color:#811B1B!important}
 body.nd #nd-acct button[disabled]{opacity:.5!important;cursor:wait!important}
-body.nd #nd-acct .nd-acct-a{display:flex!important;flex-wrap:wrap!important;gap:8px 28px!important}
-body.nd #nd-acct .nd-acct-s{font-size:12.5px!important;color:#111!important;opacity:.8!important}
+body.nd #nd-acct .nd-acct-a{display:flex!important;flex-wrap:wrap!important;gap:0 26px!important}
+body.nd #nd-acct .nd-acct-s{font-size:12.5px!important;opacity:.85!important;margin:0!important}
 body.nd #nd-acct .nd-acct-s a{color:inherit!important}
 body.nd #nd-acct .nd-acct-ok{display:inline-flex!important;align-items:center!important;gap:8px!important;font:400 12px/1 "Courier Prime",monospace!important;letter-spacing:.04em!important}
 body.nd #nd-acct .nd-acct-ok::before{content:""!important;width:9px!important;height:9px!important;border-radius:50%!important;background:#93A533!important;border:1px solid #111!important}
 body.nd #nd-acct .nd-acct-e{color:#811B1B!important;font-weight:500!important}
-@media (max-width:999px){
- body.nd[data-p=mes] #nd-acct:not(#nd-a){padding:0 14px 28px!important}
- body.nd #nd-acct .nd-acct-in{grid-template-columns:1fr!important}
- body.nd #nd-acct h2{grid-row:auto!important;font-size:34px!important;margin-bottom:10px!important}
- body.nd #nd-acct .nd-acct-in > :not(h2){grid-column:1!important}
-}
+@media (max-width:999px){body.nd[data-p=home] #nd-acct:not(#nd-a){margin-top:26px!important;padding-bottom:26px!important}}
 
 .nd-acb{display:none!important}
-body.nd .nd-acb:not(#nd-a){all:unset!important;cursor:pointer!important;display:inline-flex!important;align-items:center!important;gap:6px!important;font:400 12px/1 "Courier Prime",monospace!important;color:#111!important;text-decoration:underline!important;text-underline-offset:3px!important;white-space:nowrap!important}
+body.nd .nd-acb:not(#nd-a){all:unset!important;cursor:pointer!important;display:inline-flex!important;align-items:center!important;gap:6px!important;font:400 14px/1.35 "Inter Tight",Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#111!important;text-decoration:underline!important;text-underline-offset:3px!important;white-space:nowrap!important}
 body.nd .nd-acb::before{content:""!important;width:13px!important;height:13px!important;flex:none!important;background:currentColor!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6'/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6'/%3E%3C/svg%3E") center/contain no-repeat!important}
 body.nd .nd-acb:hover{color:var(--hov)!important}
 body.nd .nd-acb.nd-on::after{content:""!important;width:7px!important;height:7px!important;border-radius:50%!important;background:#93A533!important;border:1px solid #111!important}
-body.nd .nd-menu .nd-acb:not(#nd-a){font:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;text-decoration:none!important;gap:5px!important}
-body.nd .nd-menu .nd-acb:hover{text-decoration:underline!important}
-body.nd .nd-menu .nd-acb::before{width:11px!important;height:11px!important}
-body.nd .nd-top .nd-acb:not(#nd-a){margin-right:auto!important}
+body.nd .nd-menu .nd-acb:not(#nd-a){font:400 14px/1 "Inter Tight",Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+body.nd .nd-top .nd-acb:not(#nd-a){margin-left:auto!important;margin-right:16px!important}
+@media (min-width:1100px){body.nd .nd-top .nd-acb:not(#nd-a):not(#nd-b){display:none!important}}
+body.nd .sb .sb-h:not(#nd-a){display:inline-flex!important;width:auto!important;align-self:flex-start!important}
+body.nd .sb .sb-h + .nd-acb:not(#nd-a){margin-left:18px!important}
 body.nd .nd-acb.nd-acb-m:not(#nd-a):not(#nd-b){display:none!important}
 @media (max-width:999px){body.nd #nd-home .nd-l .nd-acb.nd-acb-m:not(#nd-a):not(#nd-b){display:inline-flex!important;position:absolute!important;top:20px!important;right:18px!important;z-index:3!important}body.nd #nd-home .nd-l{position:relative!important}}
+@media (max-width:699px){
+ body.nd[data-p=jour] #nd-head .nd-top > .back:not(#nd-a){flex:0 0 auto!important}
+ body.nd[data-p=jour] #nd-head .nd-top > .nd-acb:not(#nd-a){order:0!important;margin:0 16px 8px auto!important}
+ body.nd[data-p=jour] #nd-head .nd-top > nav:not(#nd-a){flex-basis:100%!important}
+}
+body.nd .sb > .nd-acb:not(#nd-a):not(#nd-b){position:absolute!important;margin:0!important}
+@media (min-width:1000px){body.nd[data-p=home] #nd-home .nd-l:not(#nd-a)::after{position:fixed!important;top:0!important;bottom:0!important;left:0!important;right:auto!important;width:inherit!important;z-index:-1!important}}
+body.nd .sb > .nd-acb:not(#nd-a):not(#nd-b)::before{content:""!important;display:block!important;width:13px!important;height:13px!important;flex:none!important;background-color:currentColor!important;position:static!important}
+body.nd .sb > .nd-acb:not(#nd-a):not(#nd-b){font-size:13px!important;line-height:1.3!important}
 }@keyframes ndIn{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}@keyframes ndInS{from{opacity:0;transform:translateX(-.6em)}to{opacity:1;transform:none}}@keyframes ndSpin{to{transform:rotate(360deg)}}</style>
 <style>#ver{display:none!important}</style>
 <script>(()=>{const R=document.documentElement;const L=()=>{if(R.dataset.mode!=="light")R.dataset.mode="light"};L();document.addEventListener("DOMContentLoaded",()=>{const v=document.getElementById("ver");if(v)v.style.setProperty("display","none","important")});new MutationObserver(L).observe(R,{attributes:true,attributeFilter:["data-mode"]})})()</script>
@@ -4536,13 +4541,13 @@ const vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=="none"&
 const first=sel=>[...document.querySelectorAll(sel)].find(vis);const fp=()=>{const f=q("#fpanel");return f&&f.getBoundingClientRect().height>4?f:q("#bar")};
 const S=[
 {v:"home",k:"Accueil",el:()=>q(".nd-r"),t:"Les rubriques",p:"Chaque bloc de couleur ouvre une rubrique : l'actualité de la dernière mise à jour, À l'affiche, bars, marchés, lecture, restaurants, sport, ton agenda et « Une journée à… », des balades toutes faites. « ← Accueil » ou le logo, en haut de chaque page, te ramènent ici. Sur ordinateur, clique sur l'horloge du titre pour l'agrandir."},
+{v:"home",k:"Accueil",el:()=>{const e=q("#nd-acct");return e&&e.offsetHeight?e:undefined},t:"Mes envies, sur tous mes appareils",p:"Sur l'accueil, sous la présentation, laisse ton e-mail : tu reçois un lien de connexion, sans mot de passe, et tes envies te suivent de ton téléphone à ton ordinateur. Le bouton « Me connecter », en haut de chaque page, t'y amène directement."},
 {v:"agenda",k:"À l'affiche",el:()=>{const L=[...document.querySelectorAll("#main .card .st")].filter(vis);return L.find(e=>{const r=e.getBoundingClientRect();return r.top>120&&r.bottom<innerHeight-60})||L[0]},t:"Dans mes envies, Réservé, Je l'ai déjà fait",p:"Le cœur garde une sortie « Dans mes envies » et la range dans Mon agenda. Le ticket « Réservé » et la case « Je l'ai déjà fait » t'aident à suivre où tu en es : ils se colorent quand tu les coches. Les liens soulignés sont cliquables."},
 {v:"agenda",k:"À l'affiche",el:()=>first(".tpm6"),fx:"tric",t:"Les coups de pouce",p:"En bas à droite, les pastilles rondes sont des coups de pouce. Survole-les pour lire leur nom : l'ampoule (« J'ai une idée en tête… ») trouve une sortie à partir de quelques mots, le dé (« Impossible de trancher ! ») choisit pour toi."},
 {v:"agenda",k:"À l'affiche",el:()=>first(".tpm6"),fx:"tric",t:"J'ai une idée en tête…",p:"Réponds à quelques questions et reçois 3 idées de sorties faites pour toi. Son voisin, le dé, tire au sort une exposition en cours."},
 {v:"bars",k:"Bars & salles",el:()=>first(".tpm7"),fx:"tric",t:"Un bar dans le coin ?",p:"Écris ce que tu cherches (« un bar rock sur la ligne 2 ») : 5 adresses, la station la plus proche, l'itinéraire et le site du lieu."},
 {v:"restos",k:"Restaurants",el:()=>first(".tpm4"),fx:"tric",t:"Aide-moi à choisir",p:"Écris ce qui te ferait envie (« un italien pas cher dans le 11e ») et reçois 5 restaurants de la sélection, à ajouter à tes envies d'un geste. Ou laisse-toi guider par quelques questions."},
 {v:"mes",k:"Mon agenda",el:()=>q("#nd-book .nd-bk")||q("#main .lvl"),t:"Ton agenda",p:"Tout ce que tu as gardé se retrouve ici. Choisis « Mon jour » sur une envie : elle s'inscrit dans « Mes prochaines découvertes », à sa date. « Exporter mes prochaines découvertes vers mon agenda personnel » les envoie vers ton agenda (Apple, Samsung, Google, Outlook). Chaque « Je l'ai déjà fait » te fait monter de niveau."},
-{v:"mes",k:"Mon agenda",el:()=>{const e=q("#nd-acct");return e&&e.offsetHeight?e:undefined},t:"Mes envies, sur tous mes appareils",p:"Laisse ton e-mail ici : tu reçois un lien de connexion, sans mot de passe, et tes envies te suivent de ton téléphone à ton ordinateur. Le bouton « Se connecter », en haut de chaque page, t'y amène directement."},
 {v:"mes",k:"Mon agenda",el:()=>first(".tpm5"),fx:"tric",t:"Aide-moi à planifier",p:"Coche plusieurs envies : tu reçois un itinéraire complet dans Google Maps, les horaires conseillés, les liens pour réserver et des restaurants à côté."},
 {v:"jour",k:"Une journée à…",el:()=>q(".j4-ask"),fx:"tric",t:"Une journée à…",p:"Choisis Paris ou la petite couronne, puis un coin et un quartier, ou écris un lieu : ta journée se compose, avec la balade dessinée d'un côté et le programme heure par heure de l'autre. « L'itinéraire » l'ouvre dans Google Maps, et chaque étape peut rejoindre ton agenda. Pour revoir cette visite, touche « Première visite ? » sur l'accueil. Bonne fête !"}];
 let i=0;const hole=tour.querySelector(".tour-hole"),card=tour.querySelector(".tour-card");addEventListener("scroll",()=>{if(!tour.hidden)requestAnimationFrame(()=>place())},{passive:true});addEventListener("resize",()=>{if(!tour.hidden)place()});
@@ -5736,7 +5741,7 @@ const wipe=async()=>{if(!confirm("Supprimer les envies enregistrées dans ton co
 
 const box=document.createElement("section");box.id="nd-acct";box.className="nd-acct";box.setAttribute("aria-labelledby","nd-acct-t");
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
-let render=()=>{let h=`<div class="nd-acct-in"><h2 id="nd-acct-t">Mes envies, sur tous mes appareils</h2>`;
+let render=()=>{let h=`<div class="nd-acct-in"><p class="nd-acct-k">ton compte</p><h2 id="nd-acct-t">Mes envies, sur tous mes appareils</h2>`;
  if(state==="in")h+=`<p class="nd-acct-p">Tu es connecté·e avec <b>${esc(email||"ton adresse")}</b>. Tes envies, réservations et dates sont enregistrées dans ton compte : retrouve-les sur ton téléphone comme sur ton ordinateur.</p><p class="nd-acct-ok">${sessionStorage.getItem("pef-synced")?"Synchronisé à l'instant":"Synchronisation active"}</p><p class="nd-acct-a"><button type="button" data-a="out">Se déconnecter →</button><button type="button" data-a="wipe">Supprimer mes données →</button></p>`;
  else if(state==="sent")h+=`<p class="nd-acct-p">C'est parti : ouvre l'e-mail de <b>Paris est une fête</b> envoyé à <b>${esc(email)}</b> et touche le lien, de préférence sur cet appareil. Pense à regarder dans les indésirables.</p><p class="nd-acct-a"><button type="button" data-a="back">Changer d'adresse →</button></p>`;
  else h+=`<p class="nd-acct-p">Laisse ton e-mail : tu reçois un lien de connexion, sans mot de passe. Tes envies te suivent ensuite d'un appareil à l'autre.</p><form class="nd-acct-f" novalidate><label class="nd-acct-l" for="nd-acct-m">Ton e-mail</label><input id="nd-acct-m" type="email" autocomplete="email" inputmode="email" placeholder="prenom@exemple.fr" value="${esc(email)}" required><button type="submit">Recevoir mon lien →</button></form><p class="nd-acct-s">Ton adresse sert seulement à te connecter. Rien n'est vendu ni partagé. <a href="#mentions" class="nd-acct-pp">Confidentialité</a></p>`;
@@ -5744,10 +5749,15 @@ let render=()=>{let h=`<div class="nd-acct-in"><h2 id="nd-acct-t">Mes envies, su
  box.innerHTML=h+`</div>`;const f=box.querySelector("form");if(f)f.addEventListener("submit",ask)};
 box.addEventListener("click",e=>{const a=e.target.closest("[data-a]");if(!a)return;const v=a.dataset.a;if(v==="out")out();else if(v==="wipe")wipe();else if(v==="back"){state="out";render()}});
 window.__acct={show:(st,m,ms)=>{state=st;if(m!=null)email=m;msg=ms||"";render()}};
-const place=()=>{const b=document.getElementById("nd-book");if(b&&box.previousElementSibling!==b)b.after(box)};
-const goAcct=()=>{const go=()=>{const b=document.getElementById("nd-acct");if(b&&b.offsetHeight){b.scrollIntoView({behavior:"smooth",block:"start"});const i=b.querySelector("input");if(i)setTimeout(()=>i.focus({preventScroll:true}),500);return true}};if(document.body.dataset.p==="mes"&&go())return;const t=document.querySelector('[data-go="mes"]')||[...document.querySelectorAll("nav button,button")].find(x=>x.textContent.trim()==="Mon agenda");if(t)t.click();let n=0;const iv=setInterval(()=>{if(go()||++n>20)clearInterval(iv)},150)};
-const btns=()=>{const lab=S?"Mon compte":"Se connecter";const nl=document.querySelector("#nd-home .nd-l");if(nl&&!nl.querySelector(".nd-acb-m")){const m=document.createElement("button");m.type="button";m.className="nd-acb nd-acb-m";m.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();goAcct()});nl.prepend(m)}for(const host of document.querySelectorAll(".nd-menu,.nd-top")){let b=host.querySelector(".nd-acb:not(.nd-acb-m)");if(!b){b=document.createElement("button");b.type="button";b.className="nd-acb";b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();goAcct()});const ref=host.classList.contains("nd-menu")?host.querySelector(".sh")||null:host.querySelector("span");host.insertBefore(b,ref)}set(b,lab)}const m=document.querySelector(".nd-acb-m");if(m)set(m,lab)};
-const set=(b,lab)=>{if(b.textContent!==lab)b.textContent=lab;b.classList.toggle("nd-on",!!S);const al=S?"Mon compte : mes envies sur tous mes appareils":"Se connecter pour retrouver mes envies sur tous mes appareils";if(b.getAttribute("aria-label")!==al)b.setAttribute("aria-label",al)};
+const place=()=>{const l=document.querySelector("#nd-home .nd-l"),t=l&&l.querySelector(".nd-tour");if(t&&t.nextElementSibling!==box)t.after(box)};
+const goAcct=()=>{const go=()=>{const b=document.getElementById("nd-acct");if(b&&b.offsetHeight){b.scrollIntoView({behavior:"smooth",block:"start"});const i=b.querySelector("input");if(i)setTimeout(()=>i.focus({preventScroll:true}),500);return true}};if(document.body.dataset.p==="home"&&go())return;const t=document.querySelector('.nd-top .back')||document.querySelector('nav.tabs button[data-v="home"]')||[...document.querySelectorAll("button,a")].find(x=>/^←\s*Accueil$/.test(x.textContent.trim()));if(t)t.click();let n=0;const iv=setInterval(()=>{if(go()||++n>20)clearInterval(iv)},150)};
+const btns=()=>{const lab=S?"Mon compte":"Me connecter";document.querySelectorAll(".nd-menu .nd-acb,.nd-acb-m").forEach(x=>x.remove());
+ const mk=()=>{const b=document.createElement("button");b.type="button";b.className="nd-acb";b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();goAcct()});return b};
+ for(const sb of document.querySelectorAll(".sb")){const h=sb.querySelector(".sb-h");if(!h)continue;let b=h.nextElementSibling&&h.nextElementSibling.classList.contains("nd-acb")?h.nextElementSibling:null;if(!b){b=mk();h.after(b)}set(b,lab);pos(h,b)}
+ for(const top of document.querySelectorAll(".nd-top")){const bk=top.querySelector(".back");let b=top.querySelector(".nd-acb");if(!b){b=mk();if(bk)bk.before(b);else top.appendChild(b)}else if(bk&&b.nextElementSibling!==bk)bk.before(b);set(b,lab)}};
+const pos=(h,b)=>{if(!h.offsetParent)return;const t=h.offsetTop+(h.offsetHeight-b.offsetHeight)/2-3.5,l=h.offsetLeft+h.offsetWidth+20;if(b.style.top!==t+"px")b.style.setProperty("top",t+"px","important");if(b.style.left!==l+"px")b.style.setProperty("left",l+"px","important")};
+addEventListener("resize",()=>btns());if(document.fonts)document.fonts.ready.then(()=>btns());
+const set=(b,lab)=>{if(b.textContent!==lab)b.textContent=lab;b.classList.toggle("nd-on",!!S);const al=S?"Mon compte : mes envies sur tous mes appareils":"Me connecter pour retrouver mes envies sur tous mes appareils";if(b.getAttribute("aria-label")!==al)b.setAttribute("aria-label",al)};
 const _r=render;render=()=>{_r();btns()};
 new MutationObserver(()=>{btns();place()}).observe(document.body,{childList:true,subtree:true});
 render();place();setTimeout(place,600);setTimeout(place,2000);
