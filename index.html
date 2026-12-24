@@ -6780,7 +6780,8 @@ window.ndCredits=open})();
 addEventListener("load",()=>setTimeout(()=>{const seen=new Set();for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}const walk=L=>{for(const r of L){if(r.cssRules)walk(r.cssRules);const t=r.selectorText||"";if(!/tpo-bg/.test(t)||!r.style)continue;const m=(r.style.backgroundImage||r.style.background||"").match(/url\(["']?([^"')]+)/);if(m&&!seen.has(m[1])&&!/^data:/.test(m[1])){seen.add(m[1]);const i=new Image();i.decoding="async";i.src=m[1]}}};walk(rs)}},2500));
 /* accueil : pas de jour entre les blocs inclinés (chaque bloc prolonge sa couleur sous le suivant) */
 (function ndSeam(n){const bl=[...document.querySelectorAll("#nd-home .nd-r > .nd-b")];if(bl.length<2){if((n||0)<40)setTimeout(()=>ndSeam((n||0)+1),250);return}
- bl.forEach((b,i)=>{if(i===bl.length-1)return;const c=getComputedStyle(b).backgroundColor;if(c&&c!=="rgba(0, 0, 0, 0)")b.style.setProperty("box-shadow",`0 34px 0 14px ${c}`,"important")})})(0);
+ bl.forEach((b,i)=>{if(i===bl.length-1)return;const c=getComputedStyle(b).backgroundColor;if(c&&c!=="rgba(0, 0, 0, 0)")b.style.setProperty("box-shadow",innerWidth<1000?`0 34px 0 14px ${c}`:`0 30px 0 0 ${c}`,"important")})})(0);
+addEventListener("resize",()=>{const bl=[...document.querySelectorAll("#nd-home .nd-r > .nd-b")];bl.forEach((b,i)=>{if(i===bl.length-1)return;const c=getComputedStyle(b).backgroundColor;b.style.setProperty("box-shadow",innerWidth<1000?`0 34px 0 14px ${c}`:`0 30px 0 0 ${c}`,"important")})});
 
 </script>
 </body></html>
