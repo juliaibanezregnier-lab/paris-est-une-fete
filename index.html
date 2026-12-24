@@ -1390,6 +1390,29 @@ body.nd.ndp[data-p=agenda] #main .card .st button.heart[aria-pressed=true]::befo
 body.nd.ndp[data-p=agenda] #main .card .st button[data-s=Réservé][aria-pressed=true]::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M2.5 6.5V5a1.5 1.5 0 0 1 1.5-1.5h16A1.5 1.5 0 0 1 21.5 5v1.5a2.2 2.2 0 0 0 0 4.4V13a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 13v-1.6a2.2 2.2 0 0 0 0-4.4Z' transform='translate%280 2%29' fill='%23FFD53F' stroke='%23F3C2B8' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M15.5 3.5v11' transform='translate%280 2%29' fill='none' stroke='%23F3C2B8' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat!important}
 body.nd.ndp[data-p=agenda] #main .card .st button[data-s=Fait][aria-pressed=true]::before{border-color:#F3C2B8!important}
 body.nd[data-p=jour] #main .j4-ans button:hover,body.nd[data-p=jour] #main .j4-ans li button:hover{padding-left:0!important;background:transparent!important}
+
+body.nd .st button.heart.boom,body.nd .st button.heart.boom::before,body.nd .st button.heart.boom::after,body.nd .st button.heart.boom *,body.nd .j3-hb.pop,body.nd .j3-hb.pop *{animation:none!important;transform:none!important}
+
+body.nd[data-p=jour] #main .j4-tabs{display:flex!important;gap:0!important;padding-left:0!important}
+body.nd[data-p=jour] #main .j4-tabs [role=tab],body.nd[data-p=jour] #main .j4-tabs button{border:1px solid #111!important;background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important;text-decoration:none!important;padding:9px 16px!important;margin:0 -1px 0 0!important;cursor:pointer!important}
+body.nd[data-p=jour] #main .j4-tabs [role=tab]::after,body.nd[data-p=jour] #main .j4-tabs button::after{content:none!important}
+body.nd[data-p=jour] #main .j4-tabs [aria-selected=true],body.nd[data-p=jour] #main .j4-tabs [aria-pressed=true],body.nd[data-p=jour] #main .j4-tabs .on{background:#111!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#111!important}
+body.nd[data-p=jour] #main .j4-tabs [role=tab]:not([aria-selected=true]):hover{background:#111!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+body.nd[data-p=jour] #main .j3-h{color:#811B1B!important;-webkit-text-fill-color:#811B1B!important}
+
+body.nd[data-p=jour] #nd-head .nd-top{border-bottom:0!important}
+
+@media (max-width:1099px){
+ body.nd[data-p=jour] #nd-head .nd-top{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;justify-content:flex-start!important}
+ body.nd[data-p=jour] #nd-head .nd-top > .back{order:2!important;margin-left:auto!important}
+ body.nd[data-p=jour] #nd-head .nd-top nav{order:1!important;justify-content:flex-start!important;margin-left:0!important}
+}
+body.nd[data-p=jour] #bar .wrap::after,body.nd[data-p=jour] #bar::after{content:none!important;display:none!important}
+@media (max-width:699px){
+ body.nd[data-p=jour] #nd-head .nd-top > .back{order:0!important;flex:0 0 100%!important;text-align:right!important;display:flex!important;justify-content:flex-end!important;margin:0 0 8px!important}
+ body.nd[data-p=jour] #nd-head .nd-top > .back{width:auto!important}
+}
 }@keyframes ndIn{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}@keyframes ndInS{from{opacity:0;transform:translateX(-.6em)}to{opacity:1;transform:none}}@keyframes ndSpin{to{transform:rotate(360deg)}}</style>
 <style>#ver{display:none!important}</style>
 <script>(()=>{const R=document.documentElement;const L=()=>{if(R.dataset.mode!=="light")R.dataset.mode="light"};L();document.addEventListener("DOMContentLoaded",()=>{const v=document.getElementById("ver");if(v)v.style.setProperty("display","none","important")});new MutationObserver(L).observe(R,{attributes:true,attributeFilter:["data-mode"]})})()</script>
@@ -6194,7 +6217,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pop.hidden){closeP
 /* ---------- EN-TÊTE DES PAGES D'ONGLET ---------- */
 const head=document.createElement("div");head.id="nd-head";
 const hdr=$("body > header");if(hdr)hdr.before(head);else B.prepend(head);
-const tagline=()=>$$("header .m2a,header .m2b,header .m2c").map(p=>p.textContent.trim()).filter(Boolean).join(" ");
+const tagline=()=>{const n=cnt("agenda");return $$("header .m2a,header .m2b,header .m2c").map(p=>p.textContent.trim()).filter(Boolean).join(" ").replace(/\d+ sortie(s)? t'attende(nt)?/,n+" sortie"+(n>1?"s":"")+" t'attende"+(n>1?"nt":""))};
 const drawHead=v=>{const i=TABS.findIndex(t=>t[0]===v),d=DESC[v]||["",""];
  head.innerHTML=`<div class="nd-top"><button type="button" class="back">← Accueil</button><nav aria-label="Rubriques">${TABS.map(([k,n])=>`<button type="button" data-v="${k}"${k===v?' aria-current="page"':""}>${esc(n)}</button>`).join("")}</nav><span>Rubrique ${String(i+1).padStart(2,"0")} / ${String(TABS.length).padStart(2,"0")}</span><span class="u">${unit(v)}</span></div>
  <h1 class="nd-h1">${esc(NAME[v])}${v==="mes"?"":`<sup>${cnt(v)}</sup>`}</h1>
@@ -6369,6 +6392,14 @@ window.__ndTumble=1;
  addEventListener("scroll",()=>{const y=scrollY,d=y-lastY;lastY=y;if(document.body.dataset.p!=="home"){acc=0;return}
   if(d<0){acc+=-d;if(acc>40){acc=0;document.querySelectorAll("#nd-home .nd-b > h2").forEach(h=>{const r=h.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)run(h)})}}else acc=0},{passive:true});
  window.__ndTumbleRun=run})();
+/* ---------- Une journée à… (écrans < 1100) : menu du haut aligné sur le contenu ---------- */
+(()=>{const al=()=>{const t=document.querySelector("#nd-head .nd-top");if(!t)return;
+ if(document.body.dataset.p!=="jour"||innerWidth>=1100){t.style.marginLeft="";t.style.marginRight="";return}
+ const c=document.querySelector("#main .jr3 .j4-rh, #main .jr3 .j3-t, #main .jr3 .j3-in");if(!c)return;
+ t.style.marginLeft="0px";t.style.marginRight="0px";const tr=t.getBoundingClientRect(),cr=c.getBoundingClientRect();const box=document.querySelector("#main .jr3").getBoundingClientRect();
+ const L=cr.left,R=Math.min(box.right-(cr.left-box.left),innerWidth);t.style.marginLeft=(L-tr.left)+"px";t.style.marginRight=(tr.right-R)+"px"};
+ let q=0;const go=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;al()})};
+ new MutationObserver(go).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["data-p"]});addEventListener("resize",go)})();
 
 </script>
 </body></html>
