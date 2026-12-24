@@ -1633,6 +1633,17 @@ html.nd-cred-on,html.nd-cred-on body{overflow:hidden!important}
  body.nd[data-p=jour] #nd-head .nd-top > .back:not(#nd-a):not(#nd-b){order:-1!important;flex:0 0 auto!important;margin:0!important}
  body.nd[data-p=jour] #nd-head .nd-top > nav:not(#nd-a){flex-basis:100%!important}
 }
+
+body.nd .nd-inst{position:fixed!important;left:50%!important;bottom:20px!important;z-index:2147482000!important;display:flex!important;align-items:center!important;gap:14px!important;width:min(560px,calc(100vw - 32px))!important;box-sizing:border-box!important;padding:14px 14px 14px 16px!important;background:#811B1B!important;color:#F6EEE0!important;box-shadow:0 10px 30px rgba(0,0,0,.25)!important;transform:translate(-50%,140%)!important;transition:transform .35s cubic-bezier(.2,.7,.2,1)!important}
+body.nd .nd-inst.on{transform:translate(-50%,0)!important}
+body.nd .nd-inst img{width:44px!important;height:44px!important;flex:none!important;border-radius:10px!important}
+body.nd .nd-inst .nd-inst-t{flex:1!important;min-width:0!important;display:flex!important;flex-direction:column!important;gap:3px!important;font:300 13.5px/1.35 "Inter Tight",Arial,sans-serif!important;color:#F6EEE0!important}
+body.nd .nd-inst .nd-inst-t b{font:400 18px/1.1 "Instrument Serif",Georgia,serif!important;color:#F6EEE0!important}
+body.nd .nd-inst .nd-inst-go:not(#nd-a){all:unset!important;cursor:pointer!important;flex:none!important;padding:10px 14px!important;background:#ED752D!important;color:#111!important;font:500 14px/1 "Inter Tight",Arial,sans-serif!important;white-space:nowrap!important}
+body.nd .nd-inst .nd-inst-x:not(#nd-a){all:unset!important;cursor:pointer!important;flex:none!important;width:32px!important;height:32px!important;display:grid!important;place-items:center!important;font:300 26px/1 "Inter Tight",Arial,sans-serif!important;color:#F6EEE0!important}
+@media (max-width:520px){body.nd .nd-inst{bottom:12px!important;gap:10px!important;padding:12px!important}body.nd .nd-inst .nd-inst-go:not(#nd-a){padding:9px 10px!important}}
+@media (prefers-reduced-motion:reduce){body.nd .nd-inst{transition:none!important}}
+body.nd .nd-inst .nd-inst-t:not(#nd-a):not(#nd-b) span{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;opacity:1!important;font-weight:400!important}
 }@keyframes ndIn{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}@keyframes ndInS{from{opacity:0;transform:translateX(-.6em)}to{opacity:1;transform:none}}@keyframes ndSpin{to{transform:rotate(360deg)}}</style>
 <style>#ver{display:none!important}</style>
 <script>(()=>{const R=document.documentElement;const L=()=>{if(R.dataset.mode!=="light")R.dataset.mode="light"};L();document.addEventListener("DOMContentLoaded",()=>{const v=document.getElementById("ver");if(v)v.style.setProperty("display","none","important")});new MutationObserver(L).observe(R,{attributes:true,attributeFilter:["data-mode"]})})()</script>
@@ -5837,6 +5848,22 @@ if(fresh||S)sync();if(fresh)setTimeout(goAcct,900);
 addEventListener("focus",()=>{if(S)sync()});
 setTimeout(()=>sessionStorage.removeItem("pef-synced"),8000);
 })();
+</script><script>/* Après 5 s : proposer d'installer l'application (site uniquement) */
+(()=>{const K="pef-inst-no";let ev=null;
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+try{const t=+localStorage.getItem(K);if(t&&Date.now()-t<30*864e5)return}catch(e){}
+if(standalone())return;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
+const show=()=>{if(standalone()||document.querySelector(".nd-inst"))return;if(document.documentElement.classList.contains("nd-cred-on"))return setTimeout(show,4000);
+ const b=document.createElement("div");b.className="nd-inst";b.setAttribute("role","dialog");b.setAttribute("aria-label","Télécharger l'application");
+ b.innerHTML=`<img src="icon-192.png" alt="" width="44" height="44"><div class="nd-inst-t"><b>Télécharge l'application Paris est une fête</b><span>${ev?"Toutes tes sorties sur l'écran d'accueil, en un geste.":ios?"Touche Partager, puis « Sur l'écran d'accueil ».":"Dans le menu du navigateur, choisis « Installer l'application » ou « Ajouter à l'écran d'accueil »."}</span></div>${ev?'<button type="button" class="nd-inst-go">Installer →</button>':""}<button type="button" class="nd-inst-x" aria-label="Fermer">×</button>`;
+ document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add("on"));
+ const close=()=>{b.classList.remove("on");setTimeout(()=>b.remove(),350);try{localStorage.setItem(K,Date.now())}catch(e){}};
+ b.querySelector(".nd-inst-x").onclick=close;
+ const go=b.querySelector(".nd-inst-go");if(go)go.onclick=async()=>{try{ev.prompt();await ev.userChoice}catch(e){}ev=null;close()}};
+addEventListener("appinstalled",()=>{const b=document.querySelector(".nd-inst");if(b)b.remove()});
+setTimeout(show,5000)})();
 </script></body>
 </html>
 
