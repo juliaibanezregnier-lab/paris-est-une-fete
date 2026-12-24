@@ -1644,6 +1644,24 @@ body.nd .nd-inst .nd-inst-x:not(#nd-a){all:unset!important;cursor:pointer!import
 @media (max-width:520px){body.nd .nd-inst{bottom:12px!important;gap:10px!important;padding:12px!important}body.nd .nd-inst .nd-inst-go:not(#nd-a){padding:9px 10px!important}}
 @media (prefers-reduced-motion:reduce){body.nd .nd-inst{transition:none!important}}
 body.nd .nd-inst .nd-inst-t:not(#nd-a):not(#nd-b) span{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;opacity:1!important;font-weight:400!important}
+
+
+@media all{body.nd.nd-cur a:not(#nd-a):not(#nd-b),body.nd.nd-cur a *:not(#nd-a):not(#nd-b),body.nd.nd-cur button:not(#nd-a):not(#nd-b),body.nd.nd-cur button *:not(#nd-a):not(#nd-b),body.nd.nd-cur [role=button]:not(#nd-a):not(#nd-b),body.nd.nd-cur [role=button] *:not(#nd-a):not(#nd-b),body.nd.nd-cur [role=tab]:not(#nd-a):not(#nd-b),body.nd.nd-cur [role=tab] *:not(#nd-a):not(#nd-b),body.nd.nd-cur [onclick]:not(#nd-a):not(#nd-b),body.nd.nd-cur select:not(#nd-a):not(#nd-b),body.nd.nd-cur label:not(#nd-a):not(#nd-b),body.nd.nd-cur summary:not(#nd-a):not(#nd-b),body.nd.nd-cur .leaflet-interactive:not(#nd-a):not(#nd-b){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='13' fill='rgba%28219%2C225%2C225%2C.35%29' stroke='%23111' stroke-width='1.6'/%3E%3Cpath d='M12 18h11M19 13.5l4.5 4.5-4.5 4.5' fill='none' stroke='%23111' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 18 18, pointer!important}body.nd.nd-cur input:not(#nd-a):not(#nd-b),body.nd.nd-cur textarea:not(#nd-a):not(#nd-b){cursor:text!important}}
+
+.nd-done{display:none!important}
+@media (min-width:1100px){
+ body.nd.ndsb > .sb .nd-done{display:block!important;margin-top:24px!important;border-top:1px solid #111!important;padding-top:14px!important;color:#111!important}
+ .nd-done .k{margin:0 0 10px!important;font:400 11px/1.2 "Gloock",Georgia,serif!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+ .nd-done .c{margin:0 0 10px!important;font:300 13px/1.4 "Inter Tight",Arial,sans-serif!important;color:#111!important}
+ .nd-done ul{list-style:none!important;margin:0!important;padding:0!important;max-height:46vh!important;overflow-y:auto!important;scrollbar-width:thin!important;border-top:1px solid rgba(17,17,17,.25)!important}
+ .nd-done li{border-bottom:1px solid rgba(17,17,17,.25)!important}
+ .nd-done li button:not(#nd-a){all:unset!important;box-sizing:border-box!important;display:flex!important;align-items:flex-start!important;gap:9px!important;width:100%!important;padding:7px 0!important;cursor:pointer!important}
+ .nd-done li button:not(#nd-a)::before{content:""!important;flex:none!important;width:11px!important;height:11px!important;margin-top:3px!important;background:#93A533!important;border:1.5px solid #111!important}
+ .nd-done li button span{display:block!important;font:500 13.5px/1.25 "Inter Tight",Arial,sans-serif!important;color:#111!important}
+ .nd-done li button small{display:block!important;margin-top:2px!important;font:300 12px/1.25 "Inter Tight",Arial,sans-serif!important;color:#111!important;opacity:.75!important}
+ .nd-done li button:not(#nd-a){flex-wrap:wrap!important}.nd-done li button:not(#nd-a) > span{flex:1!important;min-width:0!important}
+ .nd-done li button:hover span{text-decoration:underline!important;text-underline-offset:3px!important}
+}
 }@keyframes ndIn{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}@keyframes ndInS{from{opacity:0;transform:translateX(-.6em)}to{opacity:1;transform:none}}@keyframes ndSpin{to{transform:rotate(360deg)}}</style>
 <style>#ver{display:none!important}</style>
 <script>(()=>{const R=document.documentElement;const L=()=>{if(R.dataset.mode!=="light")R.dataset.mode="light"};L();document.addEventListener("DOMContentLoaded",()=>{const v=document.getElementById("ver");if(v)v.style.setProperty("display","none","important")});new MutationObserver(L).observe(R,{attributes:true,attributeFilter:["data-mode"]})})()</script>
@@ -6580,9 +6598,20 @@ const drawCal=sb=>{const t=new Date();const y=t.getFullYear();const doy=Math.flo
  <span class="w w1">${JC[t.getDay()]}</span><span class="w w2">${MC[t.getMonth()]}</span><span class="w w3">${String(t.getDate()).padStart(2,"0")}</span>
  <span class="big" aria-hidden="true"><b>${doy}</b><small>/ ${tot}</small></span></div>
  <p class="c">${doy}<sup>e</sup> jour de ${y}. ${tot-doy>0?`Plus que <b>${tot-doy}</b> jour${tot-doy>1?"s":""} avant ${y+1} : de quoi caser quelques sorties.`:`Dernier jour de l'année : fais-en une fête.`}</p>`};
+const doneBox=document.createElement("div");doneBox.className="mch nd-dsp";
+const DSRC={bars:["bars","bar déjà fait","bars déjà faits"],lieux:["lieux","lieu déjà fait","lieux déjà faits"],restos:["restos","restaurant déjà fait","restaurants déjà faits"],sport:["sports","sortie sportive déjà faite","sorties sportives déjà faites"],lv:["lvs","adresse déjà faite","adresses déjà faites"]};
+const drawDone=()=>{const src=DSRC[B.dataset.p];let list=[];try{list=src?X[src[0]].filter(x=>X.hasS(x.id,"Fait")):[]}catch(e){}
+ const key=B.dataset.p+":"+list.map(x=>x.id).join("|");if(doneBox.dataset.k===key)return;doneBox.dataset.k=key;
+ const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const n=list.length;
+ doneBox.innerHTML=`<div class="mch-h"><small>Déjà fait${n>1?"s":""}</small><b>In corpore sano</b>${n?`<span>${n} ${n>1?"sorties":"sortie"}</span>`:""}</div>`+(n?`<ol class="mch-done">${list.slice(0,40).map(x=>`<li><button type="button" data-go="${esc(x.id)}"><b>${esc(x.t)}</b><span>${esc(x.w)}</span></button></li>`).join("")}</ol>`:`<p class="mch-e">Coche « Je l'ai déjà fait » sur une balade, un parc ou une activité : elle s'inscrira ici.</p>`)};
+doneBox.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!g)return;const c0=document.querySelector(`#main [data-id="${CSS.escape(g.dataset.go)}"]`);const c=c0&&(c0.closest("article")||c0.closest("li")||c0);if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.remove("pin-hl");void c.offsetWidth;c.classList.add("pin-hl");setTimeout(()=>c.classList.remove("pin-hl"),2200)}});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('button[data-s]'))setTimeout(()=>{try{drawLvl()}catch(x){}},60)},true);
 const drawLvl=()=>{const sb=document.querySelector("body > .sb");if(!sb)return;const onMes=B.dataset.p==="mes";
- if(!onMes){if(lvlBox.parentNode)lvlBox.remove();if(calBox.parentNode!==sb){const m=sb.querySelector(".mch");sb.insertBefore(calBox,m||null)}drawCal(sb);return}
- if(calBox.parentNode)calBox.remove();
+ if(!onMes){if(lvlBox.parentNode)lvlBox.remove();
+  if(B.dataset.p==="agenda"){if(doneBox.parentNode)doneBox.remove();if(calBox.parentNode!==sb){const m=sb.querySelector(".mch");sb.insertBefore(calBox,m||null)}drawCal(sb);return}
+  if(calBox.parentNode)calBox.remove();if(B.dataset.p!=="sport"){if(doneBox.parentNode)doneBox.remove();return}{const m=sb.querySelector(".mch:not(.nd-dsp)");if(doneBox.parentNode!==sb||doneBox.nextSibling!==m)sb.insertBefore(doneBox,m||null)}drawDone();return;if(doneBox.parentNode!==sb){const m=sb.querySelector(".mch");sb.insertBefore(doneBox,m||null)}drawDone();return}
+ if(calBox.parentNode)calBox.remove();if(doneBox.parentNode)doneBox.remove();
  if(lvlBox.parentNode!==sb){const m=sb.querySelector(".mch");sb.insertBefore(lvlBox,m||null)}
  let f=0;try{f=X.all.filter(x=>X.hasS(x.id,"Fait")).length}catch(e){}
  let i=0;LV.forEach((l,k)=>{if(f>=l[0])i=k});const nx=LV[i+1];const a=LV[i][0],bnd=nx?nx[0]:a+1;const pc=nx?Math.round((f-a)*100/(bnd-a)):100;const rest=nx?bnd-f:0;
