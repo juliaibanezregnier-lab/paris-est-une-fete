@@ -1576,7 +1576,7 @@ body.nd .sb > .nd-acb:not(#nd-a):not(#nd-b){font-size:13px!important;line-height
 
 
 #nd-dot{display:none!important}
-@media (any-hover:hover) and (any-pointer:fine){
+@media all{
  body.nd.nd-cur,body.nd.nd-cur *{cursor:none!important}
  body.nd.nd-cur a,body.nd.nd-cur [role=tab],body.nd.nd-cur [role=tab] *,body.nd.nd-cur [onclick],body.nd.nd-cur button,body.nd.nd-cur [role=button],body.nd.nd-cur select,body.nd.nd-cur label,body.nd.nd-cur summary,body.nd.nd-cur .leaflet-interactive,body.nd.nd-cur a *,body.nd.nd-cur button *,body.nd.nd-cur [role=button] *,body.nd.nd-cur .nd-acb:not(#nd-a):not(#nd-b),body.nd.nd-cur #nd-acct button:not(#nd-a):not(#nd-b){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='13' fill='rgba%28219%2C225%2C225%2C.35%29' stroke='%23111' stroke-width='1.6'/%3E%3Cpath d='M12 18h11M19 13.5l4.5 4.5-4.5 4.5' fill='none' stroke='%23111' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 18 18, pointer!important}
  body.nd.nd-cur input,body.nd.nd-cur textarea{cursor:text!important}
@@ -6752,16 +6752,18 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
  let rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(x){}if(rm)return;const NM=["nm1.jpg","nm2.jpg","nm3.jpg"];
  setInterval(()=>{if(document.body.dataset.p!=="home")return;const cur=(e.style.backgroundImage.match(/nm\d\.jpg/)||[""])[0];const nx=NM[(NM.indexOf(cur)+1)%3];const im=new Image();im.onload=()=>{e.classList.add("sw");setTimeout(()=>{e.style.backgroundImage=`url(img/${nx})`;e.classList.remove("sw")},450)};im.src="img/"+nx},4200)})(0);
 /* curseur : point noir sans bordure qui grossit avec la vitesse, puis reprend sa taille */
-(()=>{if(!matchMedia("(any-hover:hover) and (any-pointer:fine)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+(()=>{const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const start=()=>{if(document.getElementById("nd-dot"))return;const d=document.createElement("div");d.id="nd-dot";d.setAttribute("aria-hidden","true");document.body.appendChild(d);document.body.classList.add("nd-cur");
  const INT='a,button,[role=button],[role=tab],[onclick],select,label,summary,input,textarea,.leaflet-interactive';
  let x=-50,y=-50,px=0,py=0,pt=0,v=0,sc=1,raf=0,shown=false;
- const tick=()=>{v*=.86;const tgt=1+Math.min(v*1.1,3.2);sc+=(tgt-sc)*.25;d.style.transform=`translate3d(${x}px,${y}px,0) scale(${sc.toFixed(3)})`;if(v>.01||Math.abs(sc-1)>.005)raf=requestAnimationFrame(tick);else{raf=0;sc=1;d.style.transform=`translate3d(${x}px,${y}px,0)`}};
+ const tick=()=>{if(RM)v=0;v*=.86;const tgt=1+Math.min(v*1.1,3.2);sc+=(tgt-sc)*.25;d.style.transform=`translate3d(${x}px,${y}px,0) scale(${sc.toFixed(3)})`;if(v>.01||Math.abs(sc-1)>.005)raf=requestAnimationFrame(tick);else{raf=0;sc=1;d.style.transform=`translate3d(${x}px,${y}px,0)`}};
  addEventListener("pointermove",e=>{if(e.pointerType&&e.pointerType!=="mouse"){d.classList.remove("on");return}const t=e.timeStamp||performance.now();x=e.clientX;y=e.clientY;if(pt){const dt=Math.max(8,t-pt);const sp=Math.hypot(x-px,y-py)/dt;v=Math.max(v,sp)}px=x;py=y;pt=t;
   const over=e.target&&e.target.closest&&e.target.closest(INT);d.classList.toggle("on",!over);if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
  document.documentElement.addEventListener("mouseleave",()=>d.classList.remove("on"));
  addEventListener("blur",()=>d.classList.remove("on"))};
-if(document.body)start();else addEventListener("DOMContentLoaded",start)})();
+const fine=matchMedia("(any-hover:hover) and (any-pointer:fine)").matches;
+const lazy=e=>{if(e.pointerType==="mouse"&&document.body){removeEventListener("pointermove",lazy);start()}};
+if(fine){if(document.body)start();else addEventListener("DOMContentLoaded",start)}else addEventListener("pointermove",lazy,{passive:true})})();
 /* Crédits des images : miniatures qui se retournent pour montrer leurs crédits */
 (()=>{const C=window.__NDCRED||[];if(!C.length)return;
 const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
