@@ -1413,6 +1413,19 @@ body.nd[data-p=jour] #bar .wrap::after,body.nd[data-p=jour] #bar::after{content:
  body.nd[data-p=jour] #nd-head .nd-top > .back{order:0!important;flex:0 0 100%!important;text-align:right!important;display:flex!important;justify-content:flex-end!important;margin:0 0 8px!important}
  body.nd[data-p=jour] #nd-head .nd-top > .back{width:auto!important}
 }
+
+
+body.nd .heart,body.nd .heart *,body.nd .heart::before,body.nd .heart::after,body.nd .j3-hb,body.nd .j3-hb *,body.nd .nd-env,body.nd .nd-env::before,body.nd .idee-env,body.nd .tpo-env{animation:none!important;transition:none!important}
+body.nd .st button.heart.boom::before,body.nd .st button.heart.boom::after,body.nd #main .st button.heart.boom::before,body.nd #main .st button.heart.boom::after,body.nd.ndp #main .card .st button.heart.boom::before,body.nd.ndp #main .card .st button.heart.boom::after{position:static!important;left:auto!important;top:auto!important;margin:0!important;border-radius:0!important;box-shadow:none!important;border:0!important}
+body.nd[data-p=agenda] #main .st button.heart[aria-pressed=true]::before,body.nd.ndp[data-p=agenda] #main .card .st button.heart[aria-pressed=true]::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 20.5C6 16.3 2 12.6 2 7.9 2 4.9 4.3 2.6 7.1 2.6c2 0 3.8 1.1 4.9 2.9 1.1-1.8 2.9-2.9 4.9-2.9 2.8 0 5.1 2.3 5.1 5.3 0 4.7-4 8.4-10 12.6Z' fill='%23F3C2B8' stroke='%23F3C2B8' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat!important}
+
+@media (max-width:999px){
+ body.nd[data-p=jour] #main .j4-tools{position:relative!important;top:auto!important;left:auto!important;right:auto!important;z-index:6!important;background:#fff!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;padding:6px 0 10px!important;margin:0!important}
+ body.nd[data-p=jour] #main .j4-tools .j4-zoom{position:static!important;margin:0!important;display:flex!important;gap:14px!important;align-items:center!important}
+}
+body.nd[data-p=jour] #main .j4-cdpm{background:#fff!important;z-index:30!important;box-shadow:0 10px 30px rgba(17,17,17,.12)!important}
+body.nd[data-p=jour] #main .j4-tabs,body.nd[data-p=jour] #main .j4-ch,body.nd[data-p=jour] #main .j4-cdp{scroll-margin-top:80px!important}
+body.nd[data-p=jour] #main .j4-cdp .j4-cdpm:not(#nd-x){background-color:#fff!important;padding:14px 16px!important}
 }@keyframes ndIn{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}@keyframes ndInS{from{opacity:0;transform:translateX(-.6em)}to{opacity:1;transform:none}}@keyframes ndSpin{to{transform:rotate(360deg)}}</style>
 <style>#ver{display:none!important}</style>
 <script>(()=>{const R=document.documentElement;const L=()=>{if(R.dataset.mode!=="light")R.dataset.mode="light"};L();document.addEventListener("DOMContentLoaded",()=>{const v=document.getElementById("ver");if(v)v.style.setProperty("display","none","important")});new MutationObserver(L).observe(R,{attributes:true,attributeFilter:["data-mode"]})})()</script>
@@ -1445,11 +1458,11 @@ body.nd[data-p=jour] #bar .wrap::after,body.nd[data-p=jour] #bar::after{content:
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Paris est une fête">
-<link rel="apple-touch-icon" href="/icon-180.png">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180-2612.png">
+<link rel="icon" href="/favicon-2612.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32-2612.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192-2612.png">
+<link rel="manifest" href="/manifest.webmanifest?v=2612">
 <link rel="stylesheet" href="fonts/fonts.css">
 
 <title>Paris est une fête</title>
@@ -4076,7 +4089,7 @@ $("#main").addEventListener("click",e=>{if(!document.body.classList.contains("on
 document.querySelectorAll(`.st button[data-id="${CSS.escape(id)}"]`).forEach(x=>x.setAttribute("aria-pressed",String(hasS(id,x.dataset.s))));document.querySelectorAll(`.j3-hb[data-id="${CSS.escape(id)}"]`).forEach(h=>h.setAttribute("aria-pressed",String(hasS(id,"Envie"))));
 if(added&&b.dataset.s==="Envie"){b.classList.add("boom");try{confetti(b)}catch(x){}setTimeout(()=>b.classList.remove("boom"),800)}});
 $("#main").addEventListener("click",e=>{const b=e.target.closest(".st button");if(!b||!/^j:/.test(b.dataset.id||""))return;const J=window.__JST;if(!J)return;const s=J.steps.find(x=>window.jSid&&jSid(x)===b.dataset.id);if(s){JM[b.dataset.id]={t:s.t,d:s.d||"",u:s.u||"",k:s.kind||"",l:J.l};try{localStorage.setItem("sorties27j",JSON.stringify(JM))}catch(e){}}},true);
-$("#main").addEventListener("click",e=>{const ef=e.target.closest(".envf button");if(ef){ui.et=ef.dataset.et;render();return}const b=e.target.closest(".st button");if(!b)return;const id=b.dataset.id;const added=togS(id,b.dataset.s);save();stats();render();if(added&&b.dataset.s==="Envie"){const h=document.querySelector(`.st button.heart[data-id="${CSS.escape(id)}"]`);if(h){h.classList.add("boom");confetti(h);setTimeout(()=>h.classList.remove("boom"),800)}}});
+$("#main").addEventListener("click",e=>{const ef=e.target.closest(".envf button");if(ef){ui.et=ef.dataset.et;render();return}const b=e.target.closest(".st button");if(!b)return;const id=b.dataset.id;const added=togS(id,b.dataset.s);save();stats();render();if(added&&b.dataset.s==="Envie"){const h=document.querySelector(`.st button.heart[data-id="${CSS.escape(id)}"]`);}});
 document.documentElement.dataset.design="v1";
 const setM=m=>{document.documentElement.dataset.mode=m;document.querySelectorAll("#ver button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));try{localStorage.setItem("sorties27mode",m)}catch(e){}drawYear()};
 let m0="light";try{const s=localStorage.getItem("sorties27mode");if(s==="light"||s==="dark")m0=s}catch(e){}
@@ -6363,7 +6376,7 @@ window.ndOpen=apply=>{setTimeout(()=>{apply();if(matchMedia("(prefers-reduced-mo
 (()=>{const fix=()=>document.querySelectorAll(".tpo .tpo-card button:not(.tpo-x),.tpo .tpo-card a").forEach(b=>{const a=getComputedStyle(b,"::after").content||"";if(!/→/.test(a))return;const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let n,last=null;while(n=w.nextNode())if(n.textContent.trim())last=n;if(last&&/\s*→\s*$/.test(last.textContent))last.textContent=last.textContent.replace(/\s*→\s*$/,"")});
  let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;fix()})}).observe(document.body,{childList:true,subtree:true})})();
 
-/* ---------- titres de l'accueil : quand on remonte la page, les lettres se décrochent une à une, tombent,
+/* ---------- titres de l'accueil : quand on descend dans la page, les lettres se décrochent une à une, tombent,
    s'empilent au bas du bloc puis remontent à leur place, comme dans l'horloge ---------- */
 window.__ndTumble=1;
 (()=>{let rm=false;try{rm=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}if(rm)return;
@@ -6390,7 +6403,9 @@ window.__ndTumble=1;
    requestAnimationFrame(step)};
   P.forEach(p=>{p.l.style.transformOrigin="50% 50%"});requestAnimationFrame(step)};
  addEventListener("scroll",()=>{const y=scrollY,d=y-lastY;lastY=y;if(document.body.dataset.p!=="home"){acc=0;return}
-  if(d<0){acc+=-d;if(acc>40){acc=0;document.querySelectorAll("#nd-home .nd-b > h2").forEach(h=>{const r=h.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)run(h)})}}else acc=0},{passive:true});
+  const hs=document.querySelectorAll("#nd-home .nd-b > h2");
+  hs.forEach(h=>{const r=h.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)h._armed=1;else if(h._armed===undefined)h._armed=1});
+  if(d>0){acc+=d;if(acc>12){acc=0;hs.forEach(h=>{const r=h.getBoundingClientRect();if(h._armed&&r.top>0&&r.top<innerHeight*.78){h._armed=0;run(h)}})}}else acc=0},{passive:true});
  window.__ndTumbleRun=run})();
 /* ---------- Une journée à… (écrans < 1100) : menu du haut aligné sur le contenu ---------- */
 (()=>{const al=()=>{const t=document.querySelector("#nd-head .nd-top");if(!t)return;
@@ -6400,6 +6415,10 @@ window.__ndTumble=1;
  const L=cr.left,R=Math.min(box.right-(cr.left-box.left),innerWidth);t.style.marginLeft=(L-tr.left)+"px";t.style.marginRight=(tr.right-R)+"px"};
  let q=0;const go=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;al()})};
  new MutationObserver(go).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["data-p"]});addEventListener("resize",go)})();
+/* ---------- Une journée à… : après un changement d'onglet (Balade / Programme), rien ne reste caché sous la barre du haut ---------- */
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".j4-tabs [role=tab], .j4-prog");if(!t)return;
+ setTimeout(()=>{const tabs=document.querySelector("#main .j4-tabs");if(!tabs)return;const bar=document.querySelector("#bar");const bb=bar&&getComputedStyle(bar).position!=="static"?bar.getBoundingClientRect().bottom:0;
+  const r=tabs.getBoundingClientRect();if(r.top<bb+8||r.top>innerHeight*.6)scrollBy({top:r.top-bb-12,behavior:"smooth"})},60)},true);
 
 </script>
 </body></html>
